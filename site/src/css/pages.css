@@ -62,8 +62,9 @@ html.intro-go .hero-in{opacity:1;transition:opacity var(--dur-mid) var(--ease-ou
 .news-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-4) var(--sp-6);margin-bottom:var(--sp-8);flex-wrap:wrap}
 .news-head .l{display:flex;align-items:baseline;gap:var(--sp-3) var(--sp-6);flex-wrap:wrap}
 .news-head .all{font-size:var(--fs-md);color:var(--muted)}
-.nrow{display:flex;gap:var(--sp-7);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:calc(-1 * max(var(--gutter),(100vw - var(--container))/2))}
+.nrow{display:flex;gap:var(--sp-7);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none} /* content width on both sides, like the works row */
 .nrow::-webkit-scrollbar{display:none}
+@media(max-width:640px){.nrow{gap:var(--sp-4);margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter);scroll-padding-inline:var(--gutter)}} /* phone: edge to edge on both sides, the next card peeks in */
 @media(max-width:980px){
   .hero-in{grid-template-columns:minmax(0,1fr)}
   .hero-side{align-items:flex-start}
