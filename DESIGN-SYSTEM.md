@@ -154,7 +154,7 @@ Shape: pill, padding 13 × 22, 16px / 600. States: default; hover (lift 2px, acc
 Accessibility: always an `<a>` (navigation) or `<button>` (action). Label says the action.
 
 ### Carousel controls `.ctl`
-Text buttons "Eelmine / Järgmine". Variants: default (margin-top 20, pulled left by `--ctl-pad`), `.flush` (aligned right, used beside headings).
+Text buttons "Eelmine / Järgmine". Default: margin-top 20, pulled left by `--ctl-pad`.
 Size: min-height `--tap` (44px). Colour inherits from the surface, so one class works on light and dark.
 States: default, hover (opacity .6, hover devices), disabled (opacity .35, set by script at the ends).
 Used by three rows: works, gallery, news. One script drives all of them (`[row, prev, next, item]` list); the step is one item width plus the row's `column-gap`.
@@ -293,7 +293,7 @@ CSS lives in four layers, concatenated by `site/build.py` in this order: `src/cs
 | Solution band | `solution`, `bento`, `big`, `photo`, `card-icon` | Bento of `.b` cards: dark card with the 25+ figure, white cards with a 1.75rem icon at the top, photo card spanning two rows |
 | Trust | `trust`, `hero-badges` | Quality checklist in the proof grid; the two award badges sit on the hero photo (above the 5 mln card on desktop, under the buttons on phone and tablet) |
 | Burger menu | `menu-panel`, `menu-row`, `menu-toggle`, `menu-sub` | Top-level links; the chevron opens the sub-links (Tooted, Ettevõttest) |
-| Layout | `span2`, `span4`, `acts`, `nrow`, `all` | Column spans in the proof grid, button group, news row, "see all" link |
+| Layout | `span2`, `span4`, `acts`, `ngrid`, `all` | Column spans in the proof grid, button group, news grid, "see all" link |
 | Motion | `rv` | Reveal on scroll: `.js .rv` starts hidden; script adds `.in` as soon as the first pixel enters the screen, then removes both so hover styles apply. Blocks on the first screen are never hidden |
 | Icons | `i` | Inline Lucide svg, sized by context |
 | Helpers | `sr` (screen-reader only), `skip`, `full`, `open`, `meta`, `meta-line`, `ico`, `dl`, `in`, `l`, `w`, `page` | Utility and state classes |
@@ -396,6 +396,7 @@ Amber (`--accent`) marks the primary action only: primary buttons, the header bu
 - 4.36 (2026-11-30): the news row on the home page keeps to the content width on both sides, like the works row: three cards fill it on desktop, two on tablets. On phones it runs edge to edge on both sides and the next card peeks in. Figma: inner photo heads, phone menu colour (`neutral/glass-dark-flat`) and the news row match the site; `brand/accent-ink` is an alias of ink.
 - 4.37 (2026-11-30): CSS and JS links carry a content hash (`olly.css?v=…`), so after a deploy every visitor gets the new files at once instead of a cached copy.
 - 4.38 (2026-11-30): fix for 4.35: `.cta-shell` and `.dshell` centre with `margin-inline` only, so the section spacing above a dark band is back (it had dropped to 0).
+- 4.39 (2026-11-30): the home page news no longer scrolls: the three newest in the same `.ngrid` as the news page, "Vaata kõiki" for the rest. Removed `.nrow`, the `.ctl.flush` variant and the news entry in rows.js.
 - 4.34 (2026-11-29): reveal starts at the first visible pixel (was 5–8% into the block and 8% above the screen edge, so tall blocks like the product rows looked like an empty page). On inner pages the blocks of the first screen are not hidden, so nothing fades out after load.
 - 4.33 (2026-11-29): the Tooted dropdown and burger menu are the same grey as the header pills (`--glass-dark-flat`), no longer solid `--ink`. The landing page works band sits in `.wrap` like every section (it was full width; on the About page it already was in `.wrap`); `.works-shell` padding rules removed.
 - 4.32 (2026-11-29): fewer neutrals. Removed `--accent-ink` (looked the same as `--ink`; text on amber is `--ink`). Every see-through colour is now `color-mix()` of `--ink` or `--white` (glass, edge, backdrop, scrims, shadow); before they used four bases (pure black, 18/18/20, 20/20/22, white). Solid neutrals: `--white`, `--bg`, `--tone`, `--tone-hover` (light), `--ink-3`, `--on-dark-2` (mid), `--muted`, `--dark2`, `--ink` (dark). Tick marks (`.ticks`, `.trust`) are the Lucide check as a CSS mask (`--check`), no longer the ✓ font glyph; the select arrow stroke is 2 like every icon.

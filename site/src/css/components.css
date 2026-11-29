@@ -5,7 +5,6 @@
 /* secondary button: .btn-tone on light backgrounds, .btn-glass only on photos and dark bands */
 .btn-tone{background:var(--tone);color:var(--ink)}
 .ctl{display:flex;gap:var(--sp-2);margin:var(--sp-5) 0 0 calc(-1 * var(--ctl-pad))}
-.ctl.flush{margin:0 calc(-1 * var(--ctl-pad)) 0 0}
 .ctl button{background:none;border:0;color:inherit;font:var(--fw-medium) var(--fs-md) var(--font);text-decoration:underline;text-underline-offset:var(--ul-offset);padding:0 var(--ctl-pad);min-height:var(--tap);cursor:pointer;transition:opacity var(--dur-fast) var(--ease-out)}
 .ctl button:disabled{opacity:.35;cursor:default}
 nav.top{position:fixed;top:var(--sp-7);left:var(--sp-7);right:var(--sp-7);display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);z-index:var(--z-nav);color:var(--white)}
@@ -89,9 +88,7 @@ nav.top{position:fixed;top:var(--sp-7);left:var(--sp-7);right:var(--sp-7);displa
 .quote figcaption{display:flex;align-items:center;gap:var(--sp-3)}
 .quote figcaption b{display:block;font-size:var(--fs-md);font-weight:var(--fw-semibold)}
 .quote figcaption span span{display:block;font-size:var(--fs-sm);opacity:.75}
-.ncard{flex:0 0 calc((100% - 2 * var(--sp-7)) / 3);scroll-snap-align:start;display:block} /* three fill the content width */
-@media(max-width:980px){.ncard{flex-basis:calc((100% - var(--sp-7)) / 2)}}
-@media(max-width:640px){.ncard{flex-basis:84%}}
+.ncard{display:block}
 .ncard img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-lg)}
 .ncard .meta{margin-top:var(--sp-4);font-size:var(--fs-sm);color:var(--muted)}
 .ncard h3{font-size:var(--fs-h3);margin-top:var(--sp-2);line-height:var(--lh-snug);letter-spacing:var(--ls-snug);font-weight:var(--fw-medium)}

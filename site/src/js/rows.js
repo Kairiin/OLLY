@@ -1,8 +1,8 @@
-/* Scrolling rows (works on home and About, news on home): prev/next buttons, a progress bar that shows how much is left
+/* Scrolling rows (works on home and About): prev/next buttons, a progress bar that shows how much is left
    to see, and drag-to-scroll with the mouse. One entry per row: [row id, prev id, next id, item selector]. */
 (function(){
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  [['nrow','nprev','nnext','.ncard'],['wrow','wprev','wnext','.wpair']].forEach(function(c){
+  [['wrow','wprev','wnext','.wpair']].forEach(function(c){
     var row=document.getElementById(c[0]),prev=document.getElementById(c[1]),next=document.getElementById(c[2]),item=row&&row.querySelector(c[3]);
     if(!item)return;
     var bar=row.nextElementSibling&&row.nextElementSibling.classList.contains('rbar')?row.nextElementSibling.firstElementChild:null;
