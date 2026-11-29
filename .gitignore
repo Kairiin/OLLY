@@ -5,3 +5,11 @@
 .taste-skill/
 skills-lock.json
 __pycache__/
+research/
+NOTES.md
+index.html
+index.src.html
+index-v2-flat.html
+/build.py
+small/
+gal/

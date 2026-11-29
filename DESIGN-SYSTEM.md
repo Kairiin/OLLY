@@ -308,8 +308,10 @@ CSS lives in four layers, concatenated by `site/build.py` in this order: `src/cs
 | Backdrop | `--backdrop` `rgba(18,18,20,.55)` | Behind open dialogs |
 | Scrims on photos | `--scrim-tile`, `--scrim-band`, `--scrim-hero`, `--scrim-cat` | The only gradients: dark fades under text |
 | Edges | `--swatch-edge`, `--field-border` | Colour swatches, search field |
+| Mask ink | `--mask` `#000` | Mask gradients (glass rim, marquee fade); only its alpha counts |
+| Product paints | `--paint-must`, `-tumehall`, `-helehall`, `-valge`, `-alutsink`, `-bez`, `-tumepruun`, `-punane`, `-telliskivipunane`, `-okkaroheline`, `-sinine` | The swatch beside each colour name on product pages. `build.py` maps each hex in the product data to its token and stops if a shade has none |
 
-Literal values that remain on purpose: the two specular-rim alphas that multiply `--si` (`.btn-glass`), and eight one-off paddings in rem (.8125, .3125, 1.625, 1.875, 2.25, .1875, 3.5, 7) used once or twice each.
+Every colour goes through a token. The specular rim mixes `--white` at `--si` strength (`color-mix`), the metal wordmark reads `--white`, and `theme-color` and the web manifest take `--bg` from `tokens.css` at build time. Literal values that remain on purpose: eight one-off paddings in rem (.8125, .3125, 1.625, 1.875, 2.25, .1875, 3.5, 7) used once or twice each.
 
 ## Icons
 
@@ -335,10 +337,9 @@ One pack for the whole site: Lucide (ISC licence), 24px grid, 2px round stroke, 
 - **Motion:** see section 6.
 
 ## 10. Rules for changes
-1. Need a new colour, size or spacing? Add a token to `:root` and document it here first.
+1. Need a new colour, size or spacing? Add a token to `:root` in `site/src/css/tokens.css` and document it here first.
 2. New component? Reuse `.btn`, `.ctl`, `.chip`, `.tile`, `.b` before writing a new class.
-3. Run `python3 build.py`, then open the page and check: nav collapse, carousels, 980px and 640px widths, keyboard focus, reduced motion.
-4. Keep `index.html` out of editing sessions (8 to 13 MB of data URIs). Edit `index.src.html` only.
+3. Run `python3 site/build.py`, then open the page and check: nav collapse, carousels, 980px and 640px widths, keyboard focus, reduced motion.
 
 ## 11. Open decisions (not fixed by code)
 - SheldCUBE banner still links to `#kontakt`: no real olly.ee page was found for it.

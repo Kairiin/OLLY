@@ -360,7 +360,7 @@ void main() {
   function mount(container) {
     var ds = container.dataset, num = function (k, d) { var v = parseFloat(ds[k]); return isNaN(v) ? d : v; };
     var s = {
-      tint: parseColor(ds.color || '#ffffff', [1, 1, 1, 1]), back: [0, 0, 0, 0],
+      tint: parseColor(ds.color || getComputedStyle(container).getPropertyValue('--white').trim() || '#ffffff', [1, 1, 1, 1]), back: [0, 0, 0, 0],
       density: clamp(num('density', 2), 0.5, 12), softness: clamp(num('softness', 0.1), 0, 1), dispersion: clamp(num('dispersion', 0.3), -1, 1),
       distortion: clamp(num('distortion', 0.07), 0, 1), edgeBend: clamp(num('edgeBend', 0.6), 0, 1), angle: num('angle', 70), speed: num('speed', 1),
       scale: Math.max(0.05, num('scale', 0.6)), rotation: num('rotation', 0), mouseTilt: clamp(num('mouseTilt', 0.5), 0, 1.5), lightMode: 'light' in ds

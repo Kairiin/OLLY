@@ -3,7 +3,7 @@
 .hero{position:relative;padding-top:5.5rem;border-radius:var(--r-xl);overflow:hidden;min-height:min(88svh,52.5rem);color:var(--white);display:flex;flex-direction:column;justify-content:flex-end}
 /* the photo is its own layer, so the landing intro can open it from a small square without clipping the fixed menu */
 .hero-bg{position:absolute;inset:0;overflow:hidden;clip-path:inset(0 round var(--r-xl))}
-.hero-bg i{position:absolute;inset:0;background:var(--scrim-hero),url(https://meedia.olly.ee/main-page/dji-0327-scaled.jpg) center/cover} /* taste-skill-ignore */
+.hero-bg i{position:absolute;inset:0;background:var(--scrim-text),url(https://meedia.olly.ee/main-page/dji-0327-scaled.jpg) center/cover} /* taste-skill-ignore */
 /* LANDING INTRO (INTRO in build.py): html.intro = wordmark + small square of the photo; html.intro-go = the square opens to the full hero,
    then the menu and the hero text fade in. The square's side is --isq; it sits a little below the centre, the wordmark above it. */
 .hero-intro{display:none}
@@ -41,7 +41,7 @@ html.intro-go .hero-in{opacity:1;transition:opacity var(--dur-mid) var(--ease-ou
 }
 .who-row{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--sp-7);margin-top:3.5rem;flex-wrap:wrap}
 .works-shell{padding:0 var(--gap)}
-.works{background:var(--dark);color:var(--white);border-radius:var(--r-xl);padding:clamp(var(--sp-7),4vw,3.5rem) 0 clamp(var(--sp-7),4vw,3.5rem) clamp(var(--sp-5),4vw,3.5rem);overflow:hidden}
+.works{background:var(--ink);color:var(--white);border-radius:var(--r-xl);padding:clamp(var(--sp-7),4vw,3.5rem) 0 clamp(var(--sp-7),4vw,3.5rem) clamp(var(--sp-5),4vw,3.5rem);overflow:hidden}
 .works-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--sp-7) clamp(var(--sp-6),6vw,6rem);padding-right:clamp(var(--sp-5),4vw,3.5rem);margin-bottom:clamp(2rem,5vw,4.5rem)}
 @media(max-width:980px){
   .works-head{grid-template-columns:minmax(0,1fr)}
@@ -106,7 +106,7 @@ html.intro-go .hero-in{opacity:1;transition:opacity var(--dur-mid) var(--ease-ou
 /* category hero */
 .cat-hero{position:relative;border-radius:var(--r-xl);overflow:hidden;min-height:clamp(15rem,28vw,20rem);color:var(--white);display:flex;align-items:flex-end;margin-top:var(--sp-2)}
 .cat-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
-.cat-hero::after{content:"";position:absolute;inset:0;background:var(--scrim-cat)} /* taste-skill-ignore */
+.cat-hero::after{content:"";position:absolute;inset:0;background:var(--scrim-text)} /* taste-skill-ignore */
 .cat-hero .in{position:relative;z-index:var(--z-raised);padding:clamp(var(--sp-6),4vw,3.5rem);max-width:60rem}
 .cat-hero h1{max-width:none}
 .cat-hero p{margin-top:var(--sp-3);font-size:var(--fs-md);color:var(--on-photo);max-width:56ch}
@@ -139,7 +139,7 @@ main>.head+:has(.art-body){margin-top:var(--sp-7)}
 .stat3 .b{min-height:11.25rem}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap)}
 .iso{display:flex;align-items:center;gap:var(--sp-5);flex-wrap:wrap}
-.iso img{height:4.5rem;width:auto;background:var(--dark);padding:var(--sp-3);border-radius:var(--r-md)}
+.iso img{height:4.5rem;width:auto;background:var(--ink);padding:var(--sp-3);border-radius:var(--r-md)}
 .eu{display:flex;gap:var(--sp-6);align-items:center;flex-wrap:wrap}
 .eu img{height:4rem;width:auto;border-radius:var(--r-sm)}
 @media(max-width:980px){
@@ -153,11 +153,11 @@ main>.head+:has(.art-body){margin-top:var(--sp-7)}
 .vtools{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-4) var(--sp-6);margin-bottom:var(--sp-8)}
 .vtools .fld{flex:1 1 280px;max-width:26.25rem}
 .vtools label{display:block;font-size:var(--fs-sm);font-weight:var(--fw-medium);margin-bottom:var(--sp-1)}
-.vtools input{width:100%;font:var(--fs-md) var(--font);color:var(--ink);background:var(--white);border:1px solid var(--field-border);border-radius:var(--r-md);padding:var(--sp-3) var(--sp-4);min-height:var(--tap)}
+.vtools input{width:100%;font:var(--fs-md) var(--font);color:var(--ink);background:var(--white);border:1px solid var(--edge);border-radius:var(--r-md);padding:var(--sp-3) var(--sp-4);min-height:var(--tap)}
 .vtools .filters{margin:0}
 .vcount{font-size:var(--fs-md);color:var(--ink);font-weight:var(--fw-medium)}
 .vtools .cmp-open{margin-left:auto}
-.dk .ava{background:var(--glass-lo);color:var(--white)}
+.dk .ava{background:var(--glass);color:var(--white)}
 /* value cards: icon on top, text at the bottom */
 .vals .b{justify-content:space-between;gap:var(--sp-7)}
 /* membership cards: logo on top, name and link below */
@@ -177,10 +177,10 @@ main>.head+:has(.art-body){margin-top:var(--sp-7)}
 .b.big b{font-size:var(--fs-display);font-weight:var(--fw-medium);letter-spacing:var(--ls-figure);line-height:var(--lh-none);color:inherit;font-variant-numeric:tabular-nums}
 .b.photo{color:var(--white);padding:0;overflow:hidden;position:relative;grid-row:span 2;justify-content:flex-end}
 .b.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.b.photo::after{content:"";position:absolute;inset:0;background:var(--scrim-photo)}
+.b.photo::after{content:"";position:absolute;inset:0;background:var(--scrim)}
 .b.photo div{position:relative;z-index:var(--z-raised);padding:var(--sp-6)}
 .b.photo h3{font-size:var(--fs-lede);margin:0 0 var(--sp-2)}
-.b.photo p{color:var(--on-dark-1)}
+.b.photo p{color:var(--white)}
 .solution .card-icon{margin-bottom:auto;padding-bottom:var(--sp-5);color:var(--ink)}
 .solution .card-icon .i{width:var(--icon-lg);height:var(--icon-lg)}
 @media(max-width:980px){.bento{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.b.photo{grid-row:auto;grid-column:span 2;min-height:18.75rem}}
@@ -203,10 +203,10 @@ main>.head+:has(.art-body){margin-top:var(--sp-7)}
 @media(max-width:640px){.works-cta{padding:var(--sp-5)}}
 /* phone: the photo head is a short picture with the text below it on dark, so the products start higher */
 @media(max-width:640px){
-  .cat-hero{display:block;min-height:0;background:var(--dark)}
+  .cat-hero{display:block;min-height:0;background:var(--ink)}
   .cat-hero picture{display:block}
   .cat-hero img{position:static;display:block;height:11rem}
-  .cat-hero::after{inset:0 0 auto;height:11rem;background:linear-gradient(180deg,transparent 55%,var(--dark))} /* taste-skill-ignore */
+  .cat-hero::after{inset:0 0 auto;height:11rem;background:linear-gradient(180deg,transparent 55%,var(--ink))} /* taste-skill-ignore */
   .cat-hero .in{padding:var(--sp-2) var(--sp-5) var(--sp-6)}
   .cat-hero p{font-size:var(--fs-sm)}
   .cat-hero .in>.acts{display:none} /* the same button sits in the top bar on phones */

@@ -15,6 +15,17 @@ P = json.load(open("content/pages.json"))
 IMGOUT = json.load(open("content/imgout.json"))
 IMGSIZE = json.load(open("content/imgsize.json"))
 E = lambda s: html.escape(str(s), quote=True)
+# colour tokens from tokens.css: the page background for theme-color, and each paint shade by hex for the swatches
+_TOK = dict(re.findall(r"--([\w-]+):\s*(#[0-9A-Fa-f]{3,8})", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "src/css/tokens.css"), encoding="utf-8").read()))
+BG = _TOK["bg"]
+PAINT = {v.upper(): k for k, v in _TOK.items() if k.startswith("paint-")}
+
+
+def paint(hexv):
+    """A product colour as its token; a shade missing from tokens.css stops the build."""
+    if hexv.upper() not in PAINT:
+        sys.exit(f"colour {hexv} has no --paint-* token in src/css/tokens.css")
+    return f"var(--{PAINT[hexv.upper()]})"
 _seen = set()
 for _d in P.values():  # some scraped pages carry another product's description: those fall back to their own lead
     if isinstance(_d, dict) and _d.get("desc"):
@@ -279,7 +290,7 @@ def document(title, desc, body, depth, js=()):
 <html lang="et" class="inner">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{E(page_title(title))}</title><meta name="description" content="{E(meta_desc(desc))}">
-<meta name="theme-color" content="#f1f1f2">{FONTS}
+<meta name="theme-color" content="{BG}">{FONTS}
 <link rel="stylesheet" href="{root}assets/css/olly.css"></head>
 <body>
 <a class="skip" href="#main">Mine põhisisu juurde</a>
@@ -559,7 +570,7 @@ def variant_html(v, root, cat="", single=False):
     colors = ""
     if v.get("colors"):
         colors = '<div><p class="lbl">Lai värvivalik</p><ul class="dots">' + "".join(
-            f'<li><i style="background:{c["hex"]}" aria-hidden="true"></i>{E(c["name"])}</li>' for c in v["colors"]) + "</ul></div>"
+            f'<li><i style="background:{paint(c["hex"])}" aria-hidden="true"></i>{E(c["name"])}</li>' for c in v["colors"]) + "</ul></div>"
     notes = ('<div class="notes">' + "".join(f"<span>{E(n)}</span>" for n in v["notes"]) + "</div>") if v.get("notes") else ""
     # with data: a card (picture, name); "Loe rohkem" opens the full data in a wide detail view (site.js)
     ask = f'<div class="vacts"><a class="btn btn-accent vask" href="{root}kusi-pakkumist.html?teenus={cat}&amp;toode={quote(v["title"])}">Küsi pakkumist selle kohta</a></div>' if (specs and v["title"]) else ""
@@ -1007,7 +1018,7 @@ def home():
 <html lang="et">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Teraskatused ja katuseprofiilid | Olly Terasprofiilid</title><meta name="description" content="{HOME_DESC}">
-<meta name="theme-color" content="#f1f1f2">{FONTS}
+<meta name="theme-color" content="{BG}">{FONTS}
 <link rel="stylesheet" href="assets/css/olly.css">{INTRO}</head>
 <body>
 {body}
@@ -1018,7 +1029,7 @@ def home():
 <script src="assets/js/metal.js" defer></script>
 </body></html>''')
     return with_dims(f'''<meta charset="utf-8">
-<meta name="theme-color" content="#f1f1f2">
+<meta name="theme-color" content="{BG}">
 <title>Teraskatused ja katuseprofiilid | Olly Terasprofiilid</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="{HOME_DESC}">
@@ -1043,7 +1054,7 @@ def write_site_files(out):
     icon_json = '[{"src":"assets/img/icon-512.png","sizes":"512x512","type":"image/png"}]'
     open(f"{out}/manifest.webmanifest", "w", encoding="utf-8").write(
         '{"name":"Olly Terasprofiilid","short_name":"Olly","description":"Eesti teraskatuste, katuse- ja seinaprofiilide, vihmaveesüsteemide ja katuse turvatoodete tootja alates 2001. aastast.",'
-        f'"start_url":"/","display":"standalone","background_color":"#f1f1f2","theme_color":"#f1f1f2","lang":"et","icons":{icon_json}}}')
+        f'"start_url":"/","display":"standalone","background_color":"{BG}","theme_color":"{BG}","lang":"et","icons":{icon_json}}}')
     robots = "User-agent: *\nContent-Signal: search=yes,ai-train=no,use=reference\nAllow: /\n\n"  # no Disallow for 404 and vaata: they carry noindex, which Google only sees when it may crawl them
     robots += "".join(f"User-agent: {b}\nDisallow: /\n\n" for b in ROBOTS_BLOCKED)
     robots += f"Sitemap: {SITE_URL}/sitemap.xml\n"
