@@ -329,8 +329,8 @@
 /* phones with no built-in PDF viewer (Android Chrome) download PDFs: "Vaata" opens our viewer page instead */
 (function(){
   if(navigator.pdfViewerEnabled!==false)return;
-  var css=document.querySelector('link[href$="assets/css/olly.css"]');if(!css)return;
-  var viewer=css.href.replace('assets/css/olly.css','vaata.html');
+  var css=document.querySelector('link[href*="assets/css/olly.css"]');if(!css)return;
+  var viewer=css.href.replace(/assets\/css\/olly\.css.*/,'vaata.html');
   [].forEach.call(document.querySelectorAll('a.dbtn:not(.dl)[href$=".pdf"]'),function(a){
     var t=(a.getAttribute('aria-label')||'').replace(/^Vaata:\s*/,'').replace(/\s*\(PDF.*$/,'');
     a.href=viewer+'?f='+encodeURIComponent(a.href)+(t?'&t='+encodeURIComponent(t):'');

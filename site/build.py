@@ -1164,6 +1164,8 @@ def main():
     open(f"{out}/assets/css/olly.css", "w", encoding="utf-8").write(css)
     for j in ("home.js", "rows.js", "nav.js", "specular.js", "site.js", "metal.js", "pdfview.js"):
         shutil.copy(f"src/js/{j}", f"{out}/assets/js/{j}")
+    VER = {os.path.relpath(os.path.join(d, f), out).replace(os.sep, "/"): hashlib.md5(open(os.path.join(d, f), "rb").read()).hexdigest()[:8]
+           for d in (f"{out}/assets/css", f"{out}/assets/js") for f in os.listdir(d)}
     open(f"{out}/index.html", "w", encoding="utf-8").write(home())  # links to the form are rewritten below
     n = 1
     for slug, d in P.items():
@@ -1198,6 +1200,7 @@ def main():
                 t2 = re.sub(r'(<span class="(?:go|bd)" aria-hidden="true">)↗(</span>)', lambda m: m.group(1) + arrow + m.group(2), t2)
                 t2 = t2.replace('<span aria-hidden="true">↗</span>', f'<span aria-hidden="true">{arrow}</span>')
                 t2 = re.sub(r'<i data-ic="([\w-]+)"></i>', lambda m: icon(m.group(1)), t2)
+                t2 = re.sub(r'(assets/(?:css|js)/[\w-]+\.(?:css|js))"', lambda m: f'{m.group(1)}?v={VER[m.group(1)]}"', t2)  # new file, new URL: no stale cache after a deploy
                 t2 = pictures(t2)
                 is404 = f == "404.html"
                 if not is404:  # icons, canonical and share preview on every real page
