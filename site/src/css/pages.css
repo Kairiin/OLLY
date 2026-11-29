@@ -151,7 +151,6 @@ main>.head+:has(.art-body){margin-top:var(--sp-7)}
   .strip{grid-template-columns:minmax(0,1fr)}
 }
 .vtools{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-4) var(--sp-6);margin-bottom:var(--sp-8)}
-.vtools .fld{flex:1 1 280px;max-width:26.25rem}
 .vtools .filters{margin:0}
 .vcount{font-size:var(--fs-md);color:var(--ink);font-weight:var(--fw-medium)}
 .vtools .cmp-open{margin-left:auto}
