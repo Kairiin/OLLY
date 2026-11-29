@@ -28,29 +28,28 @@ Version 4.0 (2026-11-27). Breaking changes (renamed or removed token) get a line
 | `--white` | `#fff` | Cards, logo pill, light text on dark |
 | `--bg` | `#f1f1f2` | Page background |
 | `--tone` | `#e4e4e7` | Chips, stat band, steel bento tile |
-| `--ink` | `#121214` | Body text, headings, burger, dark pill nav |
+| `--ink` | `#121214` | Body text, headings, burger, dark pill nav; also the dark surface (works band, footer, dark bento tile, dark bands) |
 | `--muted` | `#33333a` | Secondary text on light (about 11:1) |
 | `--ink-3` | `#6b6b73` | De-emphasised large text only (lede second sentence, about 4.6:1) |
 
 ### Dark surfaces
 | Token | Value | Use |
 |---|---|---|
-| `--dark` | `#111113` | Works band, footer, dark bento tile |
 | `--dark2` | `#222226` | Cards on dark (work cards, testimonials) |
-| `--on-dark-1` | `#e6e6ea` | Strong text on dark |
-| `--on-dark-2` | `#b9b9c0` | Secondary text on dark (about 9:1 on `--dark`) |
+| `--on-dark-2` | `#b9b9c0` | Secondary text on dark (about 9:1 on `--ink`) |
 
 ### Translucent
 | Token | Value | Use |
 |---|---|---|
-| `--glass` | `rgba(255,255,255,.14)` | Nav pill over the hero photo |
+| `--glass` | `rgba(255,255,255,.14)` | Nav pill over the hero photo, menu hover and current item, carousel arrows |
+| `--glass-hi` | `rgba(255,255,255,.2)` | Hover on `--glass` |
 
-Photo overlays use fixed gradients inside the component (`rgba(0,0,0,.05→.78)`). Do not add new ones without checking text contrast over the photo.
+Photo overlays: `--scrim` (cards and tiles with a title at the bottom), `--scrim-text` (page headers with a paragraph over the photo), `--scrim-band` (sideways, the CTA band). Do not add new ones without checking text contrast over the photo.
 
 ### Pairing rules
 - Text on `--accent`: `--accent-ink` only.
 - Text on `--tone`: `--ink` or `--accent-deep`.
-- Text on `--dark` / `--dark2`: `--white`, `--on-dark-1`, `--on-dark-2`.
+- Text on `--ink` (as a surface) / `--dark2`: `--white`, `--on-dark-2`.
 - `--ink-3` only at 24px and above. It is about 4.6:1 on `--bg`, but it is meant as a quieter tone for large text, not for body copy.
 
 ## 3. Typography
@@ -109,10 +108,11 @@ Helper classes for section spacing: `.pt-0`, `.pt-8`, `.p-0`. Do not use inline 
 |---|---|---|
 | `--r-xl` | 32px | Hero, works band, CTA (big shells) |
 | `--r-lg` | 20px | Cards, tiles, banner, glass card, work pairs |
-| `--r-md` | 14px | Menu items in the burger panel |
-| `--r-sm` | 8px | Reserved for small inset elements |
-| `--r-pill` | 99px | Buttons, chips, nav pill, logo pill |
+| `--r-md` | 14px | Anything inside a `--r-lg` box: menu items, images in cards, gallery thumbnails, the roof-details box and message field in the form, FAQ rows |
+| `--r-pill` | 99px | Buttons, chips, filters, nav pill, logo pill, single-line form fields |
 | circle | `50%` | Arrow buttons, burger |
+
+Three sizes and the pill. Nesting rule: a box inside another box takes the next size down (xl → lg → md), never the same size. Standalone images (news cards, photo strips, article figures) take `--r-lg`.
 
 Depth: flat. The only shadow is the amber button hover glow (`0 10px 24px rgba(224,158,88,.4)`) and the two-tone focus ring. Image edges get `outline:1px solid oklch(0 0 0 / .1)` so photos sit on the grey page.
 
@@ -249,7 +249,7 @@ Accessibility: quotes are `<figure>` with `<blockquote>` and `<figcaption>`; the
 ### Link card `.tile` (`.lg`, `.md`, `.sm`) and banner `.banner`
 **The link card.** Every card that leads to another page is the photo tile of the landing page, built by `link_card()` in build.py: landing page categories (`.lg`, `.sm`), category and Tooted listings (`.md`, title plus a short line), and the rows "Vaata ka teisi tooteid" and "Veel kategoorias" (`.sm`). Rule: an arrow means the card opens another page; a button (`Loe rohkem` on variant cards) means something opens in place. News cards (`.ncard`) keep their own layout (picture, date, title below) but carry the same white arrow on the picture (`.nimg .go`).
 
-Photo filling the card with a dark fade at the bottom (`--scrim-tile`), title and short line on the picture, white 44px arrow circle top right (`.go`); no white text area. Hover: image zooms 4%, arrow nudges. The banner is the same pattern in `--green` with a 600-weight title; its arrow is also top right (24px from top, 18px from right).
+Photo filling the card with a dark fade at the bottom (`--scrim`), title and short line on the picture, white 44px arrow circle top right (`.go`); no white text area. Hover: image zooms 4%, arrow nudges. The banner is the same pattern in `--green` with a 600-weight title; its arrow is also top right (24px from top, 18px from right).
 
 **Alignment (one rule):** text is always left-aligned, never centred. In a header row (page head, section head, product toolbar) the main text is on the left and the side item (buttons, link, count) sits at the right edge on the row's bottom line. Inside a card the content runs from the top and the card's button is at the bottom left. A panel's closing action ("Küsi pakkumist selle kohta") sits at the right edge under the data. Label and value in a spec row start on the same line.
 
@@ -271,7 +271,7 @@ Image card and dark text card joined as one unit with the same height and a shar
 Photo with a left dark gradient, h2, sentence and two buttons: primary "Küsi pakkumist" (olly.ee quote form) and glass "Kirjuta e-kiri" (mailto).
 
 ### Footer
-`--dark`, five columns. Links `--on-dark-2`, hover amber. Link rows have 4px vertical padding for a larger tap area.
+`--ink`, five columns. Links `--on-dark-2`, hover amber. Link rows have 4px vertical padding for a larger tap area.
 
 ## Class reference (layers and families)
 
@@ -303,11 +303,11 @@ CSS lives in four layers, concatenated by `site/build.py` in this order: `src/cs
 | Group | Tokens | Use |
 |---|---|---|
 | Spacing grid | 8px rhythm, 4px half step | `--sp-1` 4, `--sp-2` 8, `--sp-3` 12, `--sp-4` 16, `--sp-5` 20, `--sp-6` 24, `--sp-7` 32, `--sp-8` 40, `--sp-9` 48, `--sp-10` 64, `--sp-section` 96 (64 on phones). No other spacing values: every padding, margin and gap uses one of these. |
-| Overlays on dark and photos | `--glass` .14, `--glass-lo` .16, `--glass-hi` .2, `--glass-faint` .04, `--on-dark-hover` .12, `--on-photo` .9 text | White alpha steps |
+| Overlays on dark and photos | `--glass-faint` .04, `--glass` .14, `--glass-hi` .2 (hover), `--on-photo` .9 text | White alpha steps |
 | Dark glass | `--glass-dark` .7 | Header pills, secondary button, gallery arrows |
 | Backdrop | `--backdrop` `rgba(18,18,20,.55)` | Behind open dialogs |
-| Scrims on photos | `--scrim-tile`, `--scrim-band`, `--scrim-hero`, `--scrim-cat` | The only gradients: dark fades under text |
-| Edges | `--swatch-edge`, `--field-border` | Colour swatches, search field |
+| Scrims on photos | `--scrim`, `--scrim-text`, `--scrim-band` | The only gradients besides the logo metal: dark fades under text |
+| Edges | `--edge` `rgba(18,18,20,.4)` | Colour swatch outline, search field border (3:1 for a field edge) |
 | Mask ink | `--mask` `#000` | Mask gradients (glass rim, marquee fade); only its alpha counts |
 | Product paints | `--paint-must`, `-tumehall`, `-helehall`, `-valge`, `-alutsink`, `-bez`, `-tumepruun`, `-punane`, `-telliskivipunane`, `-okkaroheline`, `-sinine` | The swatch beside each colour name on product pages. `build.py` maps each hex in the product data to its token and stops if a shade has none |
 
@@ -323,7 +323,7 @@ One pack for the whole site: Lucide (ISC licence), 24px grid, 2px round stroke, 
 |---|---|---|---|
 | `.btn` | lift 2px (accent, glass) | 3px ink ring (global `:focus-visible`) | 45% opacity, no pointer |
 | Form fields | none | ring | 50% opacity, grey fill, `not-allowed` |
-| Filter chip `.filters button` | ink fill when not pressed (`--dark` bands: white) | ring | 40% opacity |
+| Filter chip `.filters button` | ink fill when not pressed (dark bands: white) | ring | 40% opacity |
 | `.pcard` | 2px ink ring on focus-within | ring on `:focus-within` | n/a |
 
 ## 9. Accessibility standards (WCAG 2.1 AA)

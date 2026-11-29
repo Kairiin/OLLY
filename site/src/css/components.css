@@ -286,7 +286,7 @@ nav.top .nav-cta{padding:var(--sp-3) var(--sp-6)}
 .form .full{grid-column:1/-1}
 .form label{display:block;font-size:var(--fs-sm);font-weight:var(--fw-medium);margin-bottom:var(--sp-2);padding-left:var(--sp-2)}
 .form input,.form select,.form textarea{width:100%;font:var(--fs-md) var(--font);color:var(--ink);background:var(--tone);border:2px solid transparent;border-radius:var(--r-pill);padding:var(--sp-3) var(--sp-5);min-height:3.25rem;transition:background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out)}
-.form textarea{min-height:9rem;resize:vertical;border-radius:var(--r-lg);padding:var(--sp-4) var(--sp-5)}
+.form textarea{min-height:9rem;resize:vertical;border-radius:var(--r-md);padding:var(--sp-4) var(--sp-5)}
 .form select{appearance:none;-webkit-appearance:none;padding-right:var(--sp-9);cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23121214' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1.25rem center;background-size:1.125rem}
 /* phone: country code (default +372) and the number side by side */
 .form .tel{display:flex;gap:var(--sp-2)}
@@ -483,7 +483,7 @@ section[id]{scroll-margin-top:var(--sp-10)}
 .cmp-row{display:flex;align-items:center;gap:var(--sp-2)}
 .cmp-row>span{flex:1}
 .cmp-ctl,.cmp-grip{flex:none}
-.cmp-grip{width:var(--tap);height:var(--tap);margin-left:calc(-1 * var(--sp-2));display:grid;place-items:center;border:0;border-radius:var(--r-sm);background:transparent;color:var(--ink-3);cursor:grab;touch-action:none;transition:background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
+.cmp-grip{width:var(--tap);height:var(--tap);margin-left:calc(-1 * var(--sp-2));display:grid;place-items:center;border:0;border-radius:var(--r-md);background:transparent;color:var(--ink-3);cursor:grab;touch-action:none;transition:background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
 .cmp-grip .i{width:var(--icon);height:var(--icon)}
 @media (hover:hover){.cmp-grip:hover{background:var(--tone-hover);color:var(--ink)}}
 .cmp tbody tr.drag>*{background:var(--accent-soft)}
@@ -581,7 +581,7 @@ section[id]{scroll-margin-top:var(--sp-10)}
 .vpos i.on{opacity:1;transform:scale(1.25)}
 .thumbs{display:flex;gap:var(--sp-2);margin-top:var(--sp-3);overflow-x:auto;padding:var(--sp-1);scrollbar-width:none}
 .thumbs::-webkit-scrollbar{display:none}
-.thumb{flex:none;width:3.5rem;height:3.5rem;padding:0;border:0;border-radius:var(--r-sm);background:var(--tone);box-shadow:inset 0 0 0 1px var(--tone-hover);overflow:hidden;cursor:pointer}
+.thumb{flex:none;width:3.5rem;height:3.5rem;padding:0;border:0;border-radius:var(--r-md);background:var(--tone);box-shadow:inset 0 0 0 1px var(--tone-hover);overflow:hidden;cursor:pointer}
 .thumb img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply} /* white drawings take the grey base, so every choice is visible on a white card */
 .thumb[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:2px}
 @media (hover:hover){.thumb:hover{box-shadow:inset 0 0 0 2px var(--ink)}}
@@ -603,7 +603,7 @@ section[hidden]{display:none}
 .cmp-foot p{font-size:var(--fs-sm);color:var(--muted);max-width:44ch}
 @media(max-width:640px){.cmp-foot{padding:var(--sp-4)}}
 /* quote form: roof data as a group of its own, two fields per row on wide screens */
-.form .sub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-5) var(--sp-4);border:0;padding:var(--sp-5);margin:0;border-radius:var(--r-lg);background:var(--bg)}
+.form .sub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-5) var(--sp-4);border:0;padding:var(--sp-5);margin:0;border-radius:var(--r-md);background:var(--bg)}
 .form .sub[hidden]{display:none}
 .form .sub legend{float:left;width:100%;grid-column:1/-1;font-weight:var(--fw-semibold);padding:0}
 .form .sub input,.form .sub select{background-color:var(--white)}
