@@ -704,7 +704,12 @@ def blocks_html(blocks, root=""):
         elif t in ("h2", "h3", "p"):
             out.append(f"<{t}>{E(b['text'])}</{t}>")
         elif t == "blockquote":
-            out.append(f"<blockquote>{E(b['text'])}</blockquote>")
+            q = f"<blockquote><p>{E(b['text'])}</p></blockquote>"
+            if b.get("cite"):
+                ini = "".join(w[0] for w in b["cite"].split()[:2])
+                role = f"<span>{E(b['role'])}</span>" if b.get("role") else ""
+                q = f'<figure class="quote">{q}<figcaption><span class="ava" aria-hidden="true">{E(ini)}</span><span><b>{E(b["cite"])}</b>{role}</span></figcaption></figure>'
+            out.append(q)
     return "".join(out)
 
 

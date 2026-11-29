@@ -5788,12 +5788,10 @@
     "text": "25 aastat on meid õpetanud, et klientide usaldus ei tule juhuslikult. Ja see ei ole igavene. Meie senine tootmine ehitati üles 15–20 aastat tagasi tollaste parimate teadmiste põhjal. Seadmete elutsükkel kestab aastakümneid ning see tsükkel on nüüd läbi. Aeg on edasi läinud. Nüüd läheme ka meie."
    },
    {
-    "t": "p",
-    "text": "\"Meie peamine eesmärk on säästa paigaldaja aega ja närve. Uus tehas tähendab, et objektil jääb käsitööd vähemaks. Kõik keeruline tehakse juba meie juures tehases valmis. Kliendi jaoks tähendab see 25% lühemaid tootmisaegu, kiiremat paigaldust ja kindlamat kvaliteeti.\""
-   },
-   {
-    "t": "p",
-    "text": "— Heiki Paade, Olly Terasprofiilide juhatuse liige"
+    "t": "blockquote",
+    "text": "Meie peamine eesmärk on säästa paigaldaja aega ja närve. Uus tehas tähendab, et objektil jääb käsitööd vähemaks. Kõik keeruline tehakse juba meie juures tehases valmis. Kliendi jaoks tähendab see 25% lühemaid tootmisaegu, kiiremat paigaldust ja kindlamat kvaliteeti.",
+    "cite": "Heiki Paade",
+    "role": "Olly Terasprofiilide juhatuse liige"
    },
    {
     "t": "p",

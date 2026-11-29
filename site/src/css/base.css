@@ -55,6 +55,12 @@ h2+.reps{margin-top:var(--sp-7)}
 .prose p+p{margin-top:var(--sp-3)}
 .prose ul{margin:var(--sp-3) 0 0 var(--sp-6);display:grid;gap:var(--sp-2)}
 .prose figure{margin:var(--sp-6) 0;border-radius:var(--r-lg);overflow:hidden}
+.prose>p:first-child,.prose>h2:first-child+p{font-size:var(--fs-quote)}
+.prose blockquote{margin:var(--sp-8) 0;padding-left:var(--sp-6);border-left:.25rem solid var(--ink)}
+.prose blockquote p{font-size:var(--fs-h3);font-weight:var(--fw-medium);line-height:var(--lh-snug);letter-spacing:var(--ls-snug)}
+.prose .quote{margin:var(--sp-8) 0;border-radius:0;overflow:visible;display:grid;gap:var(--sp-4)}
+.prose .quote blockquote{margin:0}
+.prose .quote figcaption{padding-left:calc(var(--sp-6) + .25rem)}
 .prose a{text-decoration:underline;text-underline-offset:var(--ul-offset)}
 .kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--sp-2) var(--sp-6);font-size:var(--fs-sm)}
 .kv dt{color:var(--muted)}
