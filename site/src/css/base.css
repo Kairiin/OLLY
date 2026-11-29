@@ -1,5 +1,5 @@
 *{box-sizing:border-box;margin:0;padding:0}
-[id]{scroll-margin-top:24px}
+[id]{scroll-margin-top:var(--sp-6)}
 a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 p{text-wrap:pretty}
 main:focus{outline:none}

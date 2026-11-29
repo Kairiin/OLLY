@@ -73,10 +73,10 @@ The quote form has a hidden trap field (`_gotcha`, Formspree reads it too) and i
 `site/build.py` ends with `site/tools/check.py`: broken links and anchors, missing images and assets, unlabelled fields, empty links and buttons, heading skips, duplicate ids, orphan pages. Any problem fails the build.
 
 ## Breakpoints
-640 (phone), 980 (tablet: nav collapses to burger), 981 and up (desktop). Verified at 390, 820, 1280.
+640 (phone), 980 (tablet: nav collapses to burger), 981 and up (desktop). Verified 2026-11-29 on all 39 pages at 320, 360, 375, 390, 414, 480, 640, 641, 768, 820, 980, 981, 1024, 1280, 1440 and 1920: no sideways scroll, nothing outside the screen, no text under 13px, form fields 16px or larger (no iOS zoom), every tap target at least 24px (44px for buttons and the info "i").
 
 ## Motion
-Reveal on scroll (landing page and inner page blocks), number count-up on the landing page and the About page (`--dur-count`), header morph between links and burger, hover nudge on arrows, marquee on the partner strip. Everything stops under `prefers-reduced-motion`; nothing stays hidden without script.
+Reveal on scroll (landing page and inner page blocks), number count-up on the landing page and the About page (`--dur-count`), header morph between links and burger, hover nudge on arrows, marquee on the partner strip (paused while off screen), reviews change every 7 s only while in view and stop for good once the visitor picks one. Everything stops under `prefers-reduced-motion`; nothing stays hidden without script.
 
 ## Forms and states
 Required fields: name, e-mail, service. Required fields carry a star; the intro above the form says that starred fields are required and the rest can stay empty. Optional fields have no marker. Errors appear under the field with a fix hint; a summary appears above the button. Fields, buttons and filter chips have hover, focus and disabled states.
