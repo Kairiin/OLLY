@@ -133,5 +133,4 @@ Avaleht  /                                  landing page (hero, intro, proof gri
 | `site/src/js/` | `home.js` (motion, carousels), `nav.js` (top bar), `site.js` (gallery, filter, form) |
 | `site/src/home.body.html` | Landing page markup |
 | `site/build.py` | Builds `site/dist/` (37 pages): `python3 site/build.py` |
-| `site/tools/extract.py` | Re-extracts content from a fresh crawl of olly.ee |
 | `site/tools/scheme.py` | Regenerates this file |

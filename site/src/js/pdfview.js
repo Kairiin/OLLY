@@ -1,6 +1,6 @@
 /* PDF viewer for phones whose browser has no built-in one (Android Chrome downloads PDFs instead).
    Renders every page with PDF.js. Reads only Olly's own files: this site or meedia.olly.ee, which must send
-   Access-Control-Allow-Origin for this site (see HANDOFF.md). If it cannot read the file, it offers the download. */
+   Access-Control-Allow-Origin for this site (see README.md). If it cannot read the file, it offers the download. */
 (function(){
   var q=new URLSearchParams(location.search),f=q.get('f')||'',t=q.get('t')||'',box=document.getElementById('pdfv'),st=document.getElementById('pdfStatus'),dl=document.getElementById('pdfDl');
   var u;try{u=new URL(f,location.href)}catch(e){}

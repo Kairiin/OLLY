@@ -1,4 +1,4 @@
-# Olly site: handoff
+# Olly Terasprofiilid website
 
 Static site, 38 pages, built by `python3 site/build.py` into `site/dist/`. Design rules: [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md). Page list: [SITE-SCHEME.md](SITE-SCHEME.md). Checked 2026-11-23 with a script over the built HTML.
 
@@ -9,12 +9,27 @@ Static site, 38 pages, built by `python3 site/build.py` into `site/dist/`. Desig
 - "Tehtud tööd" is a section of Ettevõttest (`ettevottest.html#tehtud-tood`). Footer document links open the matching filter on `dokumendid.html#...`.
 - Images are local (`assets/img`). The only remote items are 198 PDF links on `meedia.olly.ee` (Olly's own documents, open in a new tab) and 4 outbound links (2 maps, koda.ee, katuseliit.ee).
 
-## Build and deploy
-- Preview (artifact): `python3 site/build.py`. Landing page is a fragment there.
-- Production: `OLLY_TARGET=prod python3 site/build.py`. Landing page becomes a full document (`<!doctype>`, `lang="et"`, viewport). Upload `site/dist/`.
+## Build, run and deploy
+- Needs Python 3 and Pillow (`pip install Pillow`).
+- Build: `python3 site/build.py` writes the site to `site/dist/` and runs `site/tools/check.py`; any problem fails the build.
+- Run locally: `python3 site/tools/serve.py 8765 site/dist`, then open http://localhost:8765/.
+- Production build: `OLLY_TARGET=prod python3 site/build.py` (the landing page becomes a full document with `<!doctype>`, `lang="et"` and viewport).
+- Deploy: every push to `main` builds with `OLLY_TARGET=prod` and publishes `site/dist/` to GitHub Pages (`.github/workflows/pages.yml`).
 - Domain for canonical, sitemap and share previews: `SITE_URL` in `site/build.py` (now `https://www.olly.ee`).
+- Optional build settings: `OLLY_FORM_ENDPOINT` (quote form server, see below), `OLLY_GA_ID` (analytics, see below).
 
-## Done in the last pass (taken from olly.ee where it exists)
+## Project layout
+| Path | What |
+|---|---|
+| `site/build.py` | One template per page type; builds every page from the content files |
+| `site/content/` | `pages.json` (all page content), `guide.json` (profile guide and FAQ), `imgout.json` and `imgsize.json` (image map and sizes) |
+| `site/src/css/` | `tokens.css`, `base.css`, `components.css`, `pages.css`, joined into `assets/css/olly.css` |
+| `site/src/js/` | Page scripts, copied as they are |
+| `site/src/icons/` | SVG icons inlined at build time |
+| `site/assets/img/` | Local images |
+| `site/tools/` | `check.py` (build checks), `serve.py` (local server), `scheme.py` (regenerates SITE-SCHEME.md) |
+
+## Site files and metadata (taken from olly.ee where it exists)
 | Item | Source | Where |
 |---|---|---|
 | Favicon, 512 icon, Apple touch icon | olly.ee `icon.png` | `site/assets/img/icon-512.png`, `apple-touch-icon.png`, `favicon-48.png`; linked on every page |

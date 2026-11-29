@@ -13,3 +13,7 @@ index-v2-flat.html
 /build.py
 small/
 gal/
+
+# one-time import tools from olly.ee (data already in site/content); kept locally
+site/tools/extract.py
+site/tools/enrich_products.py
