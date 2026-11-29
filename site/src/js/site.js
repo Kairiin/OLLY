@@ -1,4 +1,4 @@
-/* Inner pages: product gallery, news filter, quote form. Nav lives in nav.js. */
+/* Every page: count-up figures, product gallery, news filter, quote form. Nav lives in nav.js. */
 (function(){
   /* Google Analytics events (only when the page loads GA, see build.py GA_ID) */
   function track(n,p){if(window.gtag)window.gtag('event',n,p||{})}  // phone, email and quote-button clicks are tracked in nav.js (every page)

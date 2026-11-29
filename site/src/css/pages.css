@@ -60,7 +60,6 @@ html.intro-go .hero-in{opacity:1;transition:opacity var(--dur-mid) var(--ease-ou
 .trust h3{margin:0;font-size:var(--fs-md)}
 .trust ul{list-style:none;display:grid;gap:var(--sp-3)}
 .trust li{display:flex;gap:var(--sp-2);font-size:var(--fs-sm)}
-.trust li::before{content:"\2713";color:var(--accent-deep);font-weight:var(--fw-semibold)}
 .news-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-4) var(--sp-6);margin-bottom:var(--sp-8);flex-wrap:wrap}
 .news-head .l{display:flex;align-items:baseline;gap:var(--sp-3) var(--sp-6);flex-wrap:wrap}
 .news-head .all{font-size:var(--fs-md);color:var(--muted)}

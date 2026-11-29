@@ -187,10 +187,6 @@ def rel(path, depth, home=False):
     return f"{root}{path.strip('/')}.html{anchor}"
 
 
-def depth_of(slug):
-    return slug.count("/")
-
-
 # ---------- shared chrome
 def nav_links(depth, home):
     return [("Avaleht", rel("/", depth, home)), ("Tooted", rel("/tooted", depth)), ("Uudised", rel("/uudised", depth)),
@@ -321,7 +317,6 @@ def cta_band(depth, title="Plaanid uut katust?", text="Aitame valida sinu katuse
 <p class="cta-more"><a href="{rel('/kontakt', depth)}">Kõik kontaktid ja müügiesindajad</a></p></div></div>'''
 
 
-ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8l6 6v12a2 2 0 0 1-2 2z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>'
 
 
 def icon(name, size=None):
@@ -758,12 +753,7 @@ def t_prose(slug, d):
     return document(d["title"], d["desc"], page_wrap(body), depth)
 
 
-_I = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
-VAL_ICONS = [  # trust, professionalism, people
-    _I + '<path d="M12 3l8 3v6c0 5-3.4 8.4-8 9-4.6-.6-8-4-8-9V6l8-3z"/><path d="m9 12 2 2 4-4"/></svg>',
-    _I + '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.8-.7-.7-2.8z"/></svg>',
-    _I + '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14.5c2.4 0 4.2 1.4 4.8 4"/></svg>',
-]
+VAL_ICONS = ("shield-check", "wrench", "users")  # trust, professionalism, people
 
 
 def works_block():
@@ -801,7 +791,7 @@ def t_about(slug, d):
     vals = ""
     vb = sec.get("Väärtused", [])
     for n in range(0, len(vb) - 1, 2):
-        vals += f'<div class="b"><span class="ico" aria-hidden="true">{VAL_ICONS[(n // 2) % 3]}</span><div><h3>{E(vb[n]["text"])}</h3><p>{E(vb[n + 1]["text"])}</p></div></div>'
+        vals += f'<div class="b"><span class="ico" aria-hidden="true">{icon(VAL_ICONS[(n // 2) % 3])}</span><div><h3>{E(vb[n]["text"])}</h3><p>{E(vb[n + 1]["text"])}</p></div></div>'
     qk = sec["Kvaliteet ja sertifikaadid"]
     iso_note = qk[-1]["text"]
     eu_k = next(k for k in sec if k.startswith("Valtsprofiili"))
@@ -1031,6 +1021,7 @@ def home():
 <script src="assets/js/rows.js"></script>
 <script src="assets/js/nav.js"></script>
 <script src="assets/js/specular.js"></script>
+<script src="assets/js/site.js"></script>
 <script src="assets/js/metal.js" defer></script>
 </body></html>''')
     return with_dims(f'''<meta charset="utf-8">
@@ -1046,6 +1037,7 @@ def home():
 <script src="assets/js/rows.js"></script>
 <script src="assets/js/nav.js"></script>
 <script src="assets/js/specular.js"></script>
+<script src="assets/js/site.js"></script>
 <script src="assets/js/metal.js" defer></script>
 ''')
 

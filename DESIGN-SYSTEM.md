@@ -17,7 +17,6 @@ Version 4.0 (2026-11-27). Breaking changes (renamed or removed token) get a line
 | Token | Value | Use |
 |---|---|---|
 | `--accent` | `#E09E58` | Primary button, arrow circles, big numbers on dark |
-| `--accent-ink` | `#17120b` | Text on `--accent` (about 8:1) |
 | `--accent-deep` | `#8a5516` | Accent as text on light grey (stat superscripts, about 4.8:1) |
 | `--green` | `#0f4d1a` | SheldCUBE banner only (subsidiary brand colour) |
 | `--error` / `--error-soft` | `#a1261a` / `#fbe9e6` | Validation messages and invalid fields (text about 7:1 on white) |
@@ -42,13 +41,13 @@ Version 4.0 (2026-11-27). Breaking changes (renamed or removed token) get a line
 ### Translucent
 | Token | Value | Use |
 |---|---|---|
-| `--glass` | `rgba(255,255,255,.14)` | Nav pill over the hero photo, menu hover and current item, carousel arrows |
-| `--glass-hi` | `rgba(255,255,255,.2)` | Hover on `--glass` |
+| `--glass` | `--white` at 14% | Nav pill over the hero photo, menu hover and current item, carousel arrows |
+| `--glass-hi` | `--white` at 20% | Hover on `--glass` |
 
 Photo overlays: `--scrim` (cards and tiles with a title at the bottom), `--scrim-text` (page headers with a paragraph over the photo), `--scrim-band` (sideways, the CTA band). Do not add new ones without checking text contrast over the photo.
 
 ### Pairing rules
-- Text on `--accent`: `--accent-ink` only.
+- Text on `--accent`: `--ink` only (8.2:1).
 - Text on `--tone`: `--ink` or `--accent-deep`.
 - Text on `--ink` (as a surface) / `--dark2`: `--white`, `--on-dark-2`.
 - `--ink-3` only at 24px and above. It is about 4.6:1 on `--bg`, but it is meant as a quieter tone for large text, not for body copy.
@@ -306,9 +305,9 @@ CSS lives in four layers, concatenated by `site/build.py` in this order: `src/cs
 | Spacing grid | 8px rhythm, 4px half step | `--sp-1` 4, `--sp-2` 8, `--sp-3` 12, `--sp-4` 16, `--sp-5` 20, `--sp-6` 24, `--sp-7` 32, `--sp-8` 40, `--sp-9` 48, `--sp-10` 64, `--sp-section` 96 (64 on phones). No other spacing values: every padding, margin and gap uses one of these. |
 | Overlays on dark and photos | `--glass-faint` .04, `--glass` .14, `--glass-hi` .2 (hover), `--on-photo` .9 text | White alpha steps |
 | Dark glass | `--glass-dark` .7 | Header pills, secondary button, gallery arrows |
-| Backdrop | `--backdrop` `rgba(18,18,20,.55)` | Behind open dialogs |
+| Backdrop | `--backdrop` `--ink` at 55% | Behind open dialogs |
 | Scrims on photos | `--scrim`, `--scrim-text`, `--scrim-band` | The only gradients besides the logo metal: dark fades under text |
-| Edges | `--edge` `rgba(18,18,20,.4)` | Colour swatch outline (3:1 against the page) |
+| Edges | `--edge` `--ink` at 40% | Colour swatch outline (3:1 against the page) |
 | Mask ink | `--mask` `#000` | Mask gradients (glass rim, marquee fade); only its alpha counts |
 | Product paints | `--paint-must`, `-tumehall`, `-helehall`, `-valge`, `-alutsink`, `-bez`, `-tumepruun`, `-punane`, `-telliskivipunane`, `-okkaroheline`, `-sinine` | The swatch beside each colour name on product pages. `build.py` maps each hex in the product data to its token and stops if a shade has none |
 
@@ -316,7 +315,7 @@ Every colour goes through a token. The specular rim mixes `--white` at `--si` st
 
 ## Icons
 
-One pack for the whole site: Lucide (ISC licence), 24px grid, 2px round stroke, `currentColor`. Files live in `site/src/icons/`, `build.py` inlines them with `icon("name")`. In use: arrow-up-right (every arrow), arrow-left and arrow-right (reviews), phone, mail (sales reps), eye, download (documents), messages-square, factory, truck, hard-hat (solution band), chevron-down (FAQ, dropdowns), columns-3 (comparison button), x (close), trash-2 (remove a comparison row), grip-vertical (drag a comparison row), map-pin, clock (contact offices). Add new icons from the same pack only; do not draw or mix other sets. Size by context: 1.125rem inline, 1.25rem in arrow circles, 1.75rem on cards.
+One pack for the whole site: Lucide (ISC licence), 24px grid, 2px round stroke, `currentColor`. Files live in `site/src/icons/`, `build.py` inlines them with `icon("name")`. In use: arrow-up-right (every arrow), arrow-left and arrow-right (reviews), phone, mail (sales reps), eye, download (documents), messages-square, factory, truck, hard-hat (solution band), chevron-down (FAQ, dropdowns), columns-3 (comparison button), x (close), trash-2 (remove a comparison row), grip-vertical (drag a comparison row), map-pin, clock (contact offices), shield-check, wrench, users (About page values). Add new icons from the same pack only; do not draw or mix other sets. Size with the tokens: `--icon` next to text and in arrow circles, `--icon-sm` in compact controls, `--icon-lg` on cards and in `.ico` circles.
 
 ## States
 
@@ -392,6 +391,8 @@ Amber (`--accent`) marks the primary action only: primary buttons, the header bu
 - 4.16 (2026-11-28): quote form without the fold. "Lisa täpsemad andmed" is gone: Sõnum and Objekti asukoht are always visible (optional), the roof details sit right after the services behind their own "Kas tead juba täpsemaid detaile?" question. The service group says "(kohustuslik)" to screen readers. Hints about drawings point to the file field when the form has an endpoint, otherwise to the reply email. `site.js` sends `quote_form_start` on the first input (own name, so GA4's automatic `form_start` is not counted twice); with `generate_lead` it shows how many leave half-way.
 - 4.28 (2026-11-29): article page. Breadcrumbs stay on one line: the current page (it repeats the h1) ends in an ellipsis, and on phones a long parent is capped at 9em; links keep a 44px tap area through padding. The top "Tagasi uudiste juurde" link is gone (it repeated the Uudised crumb and its arrow pointed the wrong way); the article ends with a page-nav, "Kõik uudised" first, like "Kõik tooted" on category pages. Cover, text and page-nav are one block (`.art-body`), 32px under the title, so the text starts in the first screen on a phone.
 - 4.29 (2026-11-29): fewer tokens. Removed: `--dark` (use `--ink`), `--on-dark-1`, `--on-dark-hover`, `--glass-lo`, `--field-border`, `--swatch-edge` (now `--edge`), `--scrim-photo`/`--scrim-tile`/`--scrim-cat`/`--scrim-hero` (now `--scrim` for cards and `--scrim-text` for page headers with text), and `--r-sm` (its uses take `--r-md`). Product colour swatches, `theme-color` and the manifest read tokens (`--paint-*`, `--bg`). Carousel arrows fade when disabled. The select chevron keeps `#121214` (`--ink`) inside its data-URI SVG, where a CSS variable cannot reach.
+- 4.32 (2026-11-29): fewer neutrals. Removed `--accent-ink` (looked the same as `--ink`; text on amber is `--ink`). Every see-through colour is now `color-mix()` of `--ink` or `--white` (glass, edge, backdrop, scrims, shadow); before they used four bases (pure black, 18/18/20, 20/20/22, white). Solid neutrals: `--white`, `--bg`, `--tone`, `--tone-hover` (light), `--ink-3`, `--on-dark-2` (mid), `--muted`, `--dark2`, `--ink` (dark). Tick marks (`.ticks`, `.trust`) are the Lucide check as a CSS mask (`--check`), no longer the ✓ font glyph; the select arrow stroke is 2 like every icon.
+- 4.31 (2026-11-29): code review. The About page value icons were hand-drawn (1.8px stroke); they are now Lucide shield-check, wrench and users from `src/icons/` at `--icon-lg`. The landing page loads `site.js` like every other page, so the figure count-up exists once (it reads `--dur-count`; the copy in home.js with a fixed 1200 ms is gone). Partner marquee pauses off screen, reviews rotate only in view and stop after a manual pick. Last timing and spacing literals moved to tokens (`--dur-fast`, `--sp-6`, `--tap`). Removed unused `depth_of()` and `ICON` from build.py.
 - 4.30 (2026-11-29): article quotes. A `blockquote` block in pages.json takes `cite` and `role`; with them it renders as the `.quote` figure (initials, name, role), like the client quotes. In `.prose` the quote is `--fs-h3` medium with a 4px `--ink` rule on the left (neutral, per the accent rule). The first paragraph of an article is set at `--fs-quote` as a lead.
 - 4.27 (2026-11-28): audience and language pass. The home page Tooted head has a link for homeowners under its intro text, "Milline profiil sobib sinu hoonele?", to the profile comparison (`katuse-ja-seinaprofiilid.html#vordlus`). Phone numbers are shown as +372 5698 0949 (mobile, 4+4) and +372 736 2549 (landline, 3+4); `tel:` links are unchanged. Estonian copy follows `.claude/skills/eesti-keel`: a space between number and unit (96 fixes, e.g. 475 mm), „…“ quotes, "alates 2001. aastast", "Preemiumklassi", and no agentive "poolt".
 - 4.26 (2026-11-28): design system audit. Line height had 11 values and letter spacing 8; both are now four and three tokens (`--lh-*`, `--ls-*`). Icons use `--icon`, `--icon-sm`, `--icon-lg` (doc and back-link icons grow from 18 to 20px); round icon buttons use `--tap`, header controls `--nav-ctl`; the inner page title and review quote sizes are `--fs-title` and `--fs-quote`. Figure superscripts are one size (.4em).

@@ -24,7 +24,7 @@
   new IntersectionObserver(function(es){m.classList.toggle('off',!es[0].isIntersecting)}).observe(m);
 })();
 
-/* MOTION: reveal on scroll, counting figures. All off for prefers-reduced-motion. */
+/* MOTION: reveal on scroll. Off for prefers-reduced-motion. */
 (function(){
   var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,io=window.IntersectionObserver;
   if(reduce||!io)return;
@@ -43,32 +43,4 @@
     });
   },{rootMargin:'0px 0px -8% 0px',threshold:.08});
   rv.forEach(function(el){seen.observe(el)});
-
-  /* 2. figures count up from zero: "7 päeva", "110 000+", Final text equals the written text. */
-  var nodes=[];
-  [].forEach.call(document.querySelectorAll('.stat b'),function(b){
-    var t=b.firstChild;
-    if(!t||t.nodeType!==3)return;
-    var m=t.nodeValue.match(/^(\d+(?:[\s ]\d{3})*)/);
-    if(!m)return;
-    var end=parseInt(m[1].replace(/\D/g,''),10),tail=t.nodeValue.slice(m[1].length);
-    /* screen readers read the final figure, not the 0 the count starts from */
-    var sr=document.createElement('span'),w=document.createElement('span');sr.className='sr';sr.textContent=t.nodeValue;w.setAttribute('aria-hidden','true');b.insertBefore(sr,t);b.insertBefore(w,t);w.appendChild(t);
-    nodes.push({b:b,t:t,end:end,tail:tail,w:b.getBoundingClientRect().width});
-  });
-  function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
-  var cio=new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      if(!e.isIntersecting)return;
-      cio.unobserve(e.target);
-      var o=nodes.filter(function(x){return x.b===e.target})[0],t0=performance.now(),D=1200;
-      o.b.style.minWidth=o.w+'px';o.b.style.fontVariantNumeric='tabular-nums';
-      (function step(now){
-        var p=Math.min((now-t0)/D,1),k=1-Math.pow(1-p,3);
-        o.t.nodeValue=fmt(Math.round(o.end*k))+o.tail;
-        if(p<1)requestAnimationFrame(step);
-      })(t0);
-    });
-  },{threshold:.6});
-  nodes.forEach(function(o){o.t.nodeValue=fmt(0)+o.tail;cio.observe(o.b)});
-})();
+})(); // figures count up in site.js (shared with the About page)
