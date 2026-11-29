@@ -30,10 +30,9 @@ Static site, 38 pages, built by `python3 site/build.py` into `site/dist/`. Desig
 | # | Item | Why |
 |---|---|---|
 | 1 | Quote form has no server. Without one, "Saada päring" opens the visitor's mail app (`mailto:olly@olly.ee`, message shortened to fit about 2000 characters). Build with `OLLY_FORM_ENDPOINT=<url>`: the form then posts `FormData` (with files) and shows the confirmation only after the server accepts it | No form service or server address yet |
-| 2 | "SheldCUBE aiamajad" banner links to the contact page | No SheldCUBE page or company link on olly.ee or in a web search. Confirm the real destination or remove the banner |
-| 3 | The four "Tehtud tööd" cards link to the news list | On olly.ee those cards link to `#` (nowhere). Point each to an article when one exists |
-| 4 | Some product and category texts come from olly.ee (a few awkward phrases) | Copy owner to review |
-| 5 | **Before launch, critical for Google:** live olly.ee URLs have no `.html` (`/katuse-ja-seinaprofiilid`), the new files do. Cloudflare Pages, Netlify or Vercel: serve without `.html` and switch canonical, sitemap and internal links to the same form in `build.py`. Other hosts: 301 from every old address (list in `SITE-SCHEME.md`) to the new one, and one of www / non-www to the other. Old names like `TrapetsprofiilT20` stay as they are on purpose, they are the live URLs | Host not chosen yet |
+| 2 | The four "Tehtud tööd" cards link to the news list | On olly.ee those cards link to `#` (nowhere). Point each to an article when one exists |
+| 3 | Some product and category texts come from olly.ee (a few awkward phrases) | Copy owner to review |
+| 4 | **Before launch, critical for Google:** live olly.ee URLs have no `.html` (`/katuse-ja-seinaprofiilid`), the new files do. Cloudflare Pages, Netlify or Vercel: serve without `.html` and switch canonical, sitemap and internal links to the same form in `build.py`. Other hosts: 301 from every old address (list in `SITE-SCHEME.md`) to the new one, and one of www / non-www to the other. Old names like `TrapetsprofiilT20` stay as they are on purpose, they are the live URLs | Host not chosen yet |
 
 ## Analytics and consent
 - Build with `OLLY_GA_ID=G-XXXXXXX`. Without it there is no Google code and no cookie banner.

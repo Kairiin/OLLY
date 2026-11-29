@@ -9,6 +9,7 @@ Version 4.0 (2026-11-27). Breaking changes (renamed or removed token) get a line
 3. **One accent.** Amber `--accent` marks actions and one highlight per block. Dark text always sits on it.
 4. **Round everything the same way.** Cards use the radius scale, buttons are pills, arrow buttons are circles.
 5. **Content never depends on motion.** The page is complete without JS. Nothing animates under `prefers-reduced-motion`.
+6. **The glass look is a choice.** Glass pill nav, rounded cards and the small label chip stay; the owner asked to keep them.
 
 ## 2. Colour tokens
 
@@ -114,7 +115,7 @@ Helper classes for section spacing: `.pt-0`, `.pt-8`, `.p-0`. Do not use inline 
 
 Three sizes and the pill. Nesting rule: a box inside another box takes the next size down (xl → lg → md), never the same size. Standalone images (news cards, photo strips, article figures) take `--r-lg`.
 
-Depth: flat. The only shadow is the amber button hover glow (`0 10px 24px rgba(224,158,88,.4)`) and the two-tone focus ring. Image edges get `outline:1px solid oklch(0 0 0 / .1)` so photos sit on the grey page.
+Depth: flat. The only shadow is `--shadow-float` on the cookie notice; focus rings are drawn with outline and `box-shadow` rings, not depth.
 
 ## 6. Motion
 
