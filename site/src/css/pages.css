@@ -200,14 +200,10 @@ main>.head+:has(.art-body){margin-top:var(--sp-7)}
 .works-cta p{font-size:var(--fs-h3);font-weight:var(--fw-medium);letter-spacing:var(--ls-snug);line-height:var(--lh-snug)}
 .works-cta .acts{display:flex;gap:var(--sp-2);flex-wrap:wrap}
 @media(max-width:640px){.works-cta{padding:var(--sp-5)}}
-/* phone: the photo head is a short picture with the text below it on dark, so the products start higher */
+/* phone: the same photo head as on desktop (text on the photo), a little smaller */
 @media(max-width:640px){
-  .cat-hero{display:block;min-height:0;padding-top:0;background:var(--ink)} /* the menu sits on the picture */
-  .cat-hero picture{display:block}
-  .cat-hero img{position:static;display:block;height:11rem}
-  .cat-hero::after{inset:0 0 auto;height:11rem;background:linear-gradient(180deg,transparent 55%,var(--ink))} /* taste-skill-ignore */
-  .cat-hero .in{padding:var(--sp-2) var(--sp-5) var(--sp-6)}
+  .cat-hero{min-height:min(60svh,30rem)}
   .cat-hero p{font-size:var(--fs-sm)}
-  .cat-hero .in>.acts{display:none} /* the same button sits in the top bar on phones */
+  .cat-hero .acts{display:none} /* the same button sits in the top bar on phones */
   .cat-hero .crumbs li:last-child{display:none} /* the title right below names the page */
 }
