@@ -41,6 +41,6 @@
       /* once shown, hand the element back to its own styles so hover effects and transitions work as written */
       setTimeout(function(){el.classList.remove('rv','in');el.style.transitionDelay=''},1100+Math.min(sib.indexOf(el),4)*70);
     });
-  },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  },{threshold:0}); // starts as soon as the first pixel enters
   rv.forEach(function(el){seen.observe(el)});
 })(); // figures count up in site.js (shared with the About page)

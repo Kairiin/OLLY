@@ -279,6 +279,8 @@ def document(title, desc, body, depth, js=()):
         if cls:
             body = body.replace(m.group(0), f'<h1 class="{cls}">{m.group(1)}</h1>', 1)
             body = body.replace('<div class="ph"><h1', '<div class="ph xl"><h1', 1)
+    # photo head: the page starts with the photo (as the landing page) and the crumbs sit in it, above the title
+    body = re.sub(r'(<nav aria-label="Asukoht">.*?</nav>)(<script type="application/ld\+json">.*?</script>)?\s*(<div class="cat-hero">.*?<div class="in">)', r'\2\3\1', body, count=1, flags=re.S)
     ol = re.search(r'<ol class="crumbs">(.*?)</ol>', body)  # the crumbs tell the header which section is open
     trail = re.findall(r"<li>(?:<a [^>]*>|<span [^>]*>)([^<]+)<", ol.group(1))[1:] if ol else []
     scripts = "".join(f'<script src="{root}assets/js/{j}"></script>' for j in ("nav.js", "specular.js", "rows.js", "site.js")) + f'<script src="{root}assets/js/metal.js" defer></script>'

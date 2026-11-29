@@ -3,7 +3,7 @@
   /* Google Analytics events (only when the page loads GA, see build.py GA_ID) */
   function track(n,p){if(window.gtag)window.gtag('event',n,p||{})}  // phone, email and quote-button clicks are tracked in nav.js (every page)
   var calm=matchMedia('(prefers-reduced-motion: reduce)').matches; // one reduced-motion check for every effect below
-  /* inner pages: content blocks rise in once as they enter the screen (landing page does this in home.js) */
+  /* inner pages: blocks below the first screen rise in once as they enter it (landing page does this in home.js) */
   var blocks=[].slice.call(document.querySelectorAll('main.page>section.blk'));
   if(blocks.length&&window.IntersectionObserver&&!calm){
     document.documentElement.classList.add('js');
@@ -11,8 +11,8 @@
       if(!e.isIntersecting)return;
       var el=e.target;el.classList.add('in');io.unobserve(el);
       setTimeout(function(){el.classList.remove('rv','in')},900);
-    })},{rootMargin:'0px 0px -8% 0px',threshold:.05});
-    blocks.forEach(function(el){el.classList.add('rv');io.observe(el)});
+    })},{threshold:0}); // starts as soon as the first pixel enters
+    blocks.forEach(function(el){if(el.getBoundingClientRect().top<innerHeight)return;el.classList.add('rv');io.observe(el)}); // the first screen is never hidden
   }
   /* product gallery: arrows or thumbnails swap the main picture; dots show where you are */
   function initGallery(v){

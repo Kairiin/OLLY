@@ -9,7 +9,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:v
 img{display:block;max-width:100%;height:auto}
 picture{display:contents} /* build.py wraps images in <picture> for WebP; the <img> keeps its place in the layout */
 a{color:inherit;text-decoration:none}
-.wrap{max-width:var(--container);margin:0 auto;padding:0 max(var(--gutter),env(safe-area-inset-left,0px))}
+.wrap,.cta-shell,.dshell{max-width:var(--container);margin:0 auto;padding:0 max(var(--gutter),env(safe-area-inset-left,0px))} /* dark bands are as wide as the content */
 section{padding:0}
 .pt-0{padding-top:0}
 .p-0{padding:0}
@@ -19,7 +19,7 @@ h1,h2,h3{font-weight:var(--fw-medium);letter-spacing:var(--ls-tight);line-height
 h2{font-size:var(--fs-h2)}
 h1,h2,h3{overflow-wrap:break-word;min-width:0}
 :focus-visible{outline:3px solid var(--ink);outline-offset:.1875rem;box-shadow:0 0 0 3px var(--white)} /* taste-skill-ignore */
-.hero :focus-visible,.works :focus-visible,.cta :focus-visible,footer :focus-visible{outline-color:var(--white);box-shadow:0 0 0 3px var(--ink)} /* taste-skill-ignore */
+.hero :focus-visible,.cat-hero :focus-visible,.works :focus-visible,.cta :focus-visible,footer :focus-visible{outline-color:var(--white);box-shadow:0 0 0 3px var(--ink)} /* taste-skill-ignore */
 .who-links{display:flex;gap:var(--sp-7);font-size:var(--fs-sm)}
 .who-links a{text-decoration:underline;text-underline-offset:var(--ul-offset);font-weight:var(--fw-semibold)}
 .stat b{display:block;font-variant-numeric:tabular-nums;font-weight:var(--fw-medium);font-size:var(--fs-h2);letter-spacing:var(--ls-figure);line-height:var(--lh-none);white-space:nowrap}

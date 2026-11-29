@@ -16,7 +16,7 @@ nav.top{position:fixed;top:var(--sp-7);left:var(--sp-7);right:var(--sp-7);displa
 .burger i+i{margin-top:var(--sp-1)}
 .burger[aria-expanded="true"] i:first-child{transform:translateY(3.5px) rotate(45deg)}
 .burger[aria-expanded="true"] i:last-child{transform:translateY(-3.5px) rotate(-45deg)}
-.menu-panel{position:absolute;top:calc(100% + var(--sp-2));left:0;min-width:16.25rem;padding:var(--sp-2);border-radius:var(--r-lg);background:var(--ink);color:var(--white);display:flex;flex-direction:column;opacity:0;transform:translateY(-6px);visibility:hidden;pointer-events:none;transition:opacity var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out),visibility 0s var(--dur-fast)}
+.menu-panel{position:absolute;top:calc(100% + var(--sp-2));left:0;min-width:16.25rem;padding:var(--sp-2);border-radius:var(--r-lg);background:var(--glass-dark-flat);color:var(--white);display:flex;flex-direction:column;opacity:0;transform:translateY(-6px);visibility:hidden;pointer-events:none;transition:opacity var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out),visibility 0s var(--dur-fast)}
 .menu-panel.open{opacity:1;transform:none;visibility:visible;pointer-events:auto;transition-delay:0s}
 .menu-panel a{padding:var(--sp-3) var(--sp-4);border-radius:var(--r-md);font-size:var(--fs-md);font-weight:var(--fw-medium)}
 @media (hover:hover){
@@ -96,7 +96,6 @@ nav.top{position:fixed;top:var(--sp-7);left:var(--sp-7);right:var(--sp-7);displa
 @media (hover:hover){
   .ncard:hover h3{text-decoration:underline;text-underline-offset:var(--ul-offset)}
 }
-.cta-shell{padding:0 var(--gap)}
 .cta{position:relative;border-radius:var(--r-xl);overflow:hidden;color:var(--white);padding:clamp(3rem,8vw,6.875rem) clamp(var(--sp-6),5vw,4.5rem);background:var(--scrim-band),url(https://meedia.olly.ee/main-page/tehase-vaade.jpg) center/cover} /* taste-skill-ignore */
 .cta h2{max-width:14ch}
 .cta .hero-cta{margin-top:0}
@@ -354,7 +353,7 @@ nav.top .nav-cta{padding:var(--sp-3) var(--sp-6)}
 .pdrop{position:relative;display:flex}
 .pdrop>a::after{content:"";display:inline-block;width:.375rem;height:.375rem;margin:0 0 .1875rem var(--sp-2);border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg)}
 .submenu{position:absolute;top:100%;left:0;min-width:18.75rem;padding-top:var(--sp-2);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out),visibility 0s var(--dur-fast)}
-.sm-in{display:flex;flex-direction:column;padding:var(--sp-2);border-radius:var(--r-lg);background:var(--ink);color:var(--white)}
+.sm-in{display:flex;flex-direction:column;padding:var(--sp-2);border-radius:var(--r-lg);background:var(--glass-dark-flat);color:var(--white)}
 .pill .sm-in a{padding:var(--sp-3) var(--sp-4);border-radius:var(--r-md);font-size:var(--fs-sm);font-weight:var(--fw-medium);color:var(--white);background:none}
 @media (hover:hover){
   .pill .sm-in a:hover{background:var(--glass)}
@@ -383,7 +382,6 @@ footer li a:hover,footer .k a:hover,.f-bottom a:hover{color:var(--white);text-de
 .ico{width:3rem;height:3rem;border-radius:50%;background:var(--tone);color:var(--ink);display:grid;place-items:center}
 .ico .i{width:var(--icon-lg);height:var(--icon-lg)}
 /* DARK SECTIONS: same look as the works band on the landing page */
-.dshell{padding:0 var(--gap)}
 .dband{background:var(--ink);color:var(--white);border-radius:var(--r-xl);padding:clamp(1.75rem,5vw,4rem)}
 .dband .sec-h,.dband h3{color:var(--white)}
 .dband p{color:var(--on-dark-2)}
@@ -695,4 +693,3 @@ footer .f-link{background:none;border:0;padding:0;font:inherit;font-size:var(--f
 .rbar{height:3px;margin:var(--sp-6) clamp(var(--sp-5),4vw,3.5rem) 0 0;border-radius:var(--r-pill);background:var(--glass);overflow:hidden}
 .rbar span{display:block;height:100%;width:30%;border-radius:inherit;background:var(--white)}
 @media(hover:hover) and (pointer:fine){.wrow{cursor:grab}.wrow.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}}
-.wrap .works-shell{padding:0}

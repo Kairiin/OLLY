@@ -1,6 +1,6 @@
 .hero-in>*,.sec-head>*,.who-row>*{min-width:0}
 .hero-shell{padding:var(--gap)}
-.hero{position:relative;padding-top:5.5rem;border-radius:var(--r-xl);overflow:hidden;min-height:min(88svh,52.5rem);color:var(--white);display:flex;flex-direction:column;justify-content:flex-end}
+.hero{position:relative;padding-top:var(--nav-clear);border-radius:var(--r-xl);overflow:hidden;min-height:min(88svh,52.5rem);color:var(--white);display:flex;flex-direction:column;justify-content:flex-end}
 /* the photo is its own layer, so the landing intro can open it from a small square without clipping the fixed menu */
 .hero-bg{position:absolute;inset:0;overflow:hidden;clip-path:inset(0 round var(--r-xl))}
 .hero-bg i{position:absolute;inset:0;background:var(--scrim-text),url(https://meedia.olly.ee/main-page/dji-0327-scaled.jpg) center/cover} /* taste-skill-ignore */
@@ -40,7 +40,6 @@ html.intro-go .hero-in{opacity:1;transition:opacity var(--dur-mid) var(--ease-ou
   .who .chip{order:2;margin:var(--sp-2) 0 0}
 }
 .who-row{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--sp-7);margin-top:3.5rem;flex-wrap:wrap}
-.works-shell{padding:0 var(--gap)}
 .works{background:var(--ink);color:var(--white);border-radius:var(--r-xl);padding:clamp(var(--sp-7),4vw,3.5rem) 0 clamp(var(--sp-7),4vw,3.5rem) clamp(var(--sp-5),4vw,3.5rem);overflow:hidden}
 .works-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--sp-7) clamp(var(--sp-6),6vw,6rem);padding-right:clamp(var(--sp-5),4vw,3.5rem);margin-bottom:clamp(2rem,5vw,4.5rem)}
 @media(max-width:980px){
@@ -103,7 +102,13 @@ html.intro-go .hero-in{opacity:1;transition:opacity var(--dur-mid) var(--ease-ou
   .ph .acts{justify-content:flex-start}
 }
 /* category hero */
-.cat-hero{position:relative;border-radius:var(--r-xl);overflow:hidden;min-height:clamp(15rem,28vw,20rem);color:var(--white);display:flex;align-items:flex-end;margin-top:var(--sp-2)}
+/* photo head on inner pages: like the landing hero it starts at the top edge, full width with --gap round it, and the menu sits on the photo */
+.page:has(.cat-hero){padding-top:var(--gap)}
+.head>.wrap:has(.cat-hero){max-width:none;padding:0 var(--gap)}
+.cat-hero{position:relative;border-radius:var(--r-xl);overflow:hidden;min-height:min(64svh,36rem);padding-top:var(--nav-clear);color:var(--white);display:flex;align-items:flex-end}
+.cat-hero .crumbs{color:var(--on-photo)}
+.cat-hero .crumbs li+li::before{color:var(--on-photo)}
+.cat-hero .crumbs [aria-current]{color:var(--white)}
 .cat-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 .cat-hero::after{content:"";position:absolute;inset:0;background:var(--scrim-text)} /* taste-skill-ignore */
 .cat-hero .in{position:relative;z-index:var(--z-raised);padding:clamp(var(--sp-6),4vw,3.5rem);max-width:60rem}
@@ -199,11 +204,12 @@ main>.head+:has(.art-body){margin-top:var(--sp-7)}
 @media(max-width:640px){.works-cta{padding:var(--sp-5)}}
 /* phone: the photo head is a short picture with the text below it on dark, so the products start higher */
 @media(max-width:640px){
-  .cat-hero{display:block;min-height:0;background:var(--ink)}
+  .cat-hero{display:block;min-height:0;padding-top:0;background:var(--ink)} /* the menu sits on the picture */
   .cat-hero picture{display:block}
   .cat-hero img{position:static;display:block;height:11rem}
   .cat-hero::after{inset:0 0 auto;height:11rem;background:linear-gradient(180deg,transparent 55%,var(--ink))} /* taste-skill-ignore */
   .cat-hero .in{padding:var(--sp-2) var(--sp-5) var(--sp-6)}
   .cat-hero p{font-size:var(--fs-sm)}
   .cat-hero .in>.acts{display:none} /* the same button sits in the top bar on phones */
+  .cat-hero .crumbs li:last-child{display:none} /* the title right below names the page */
 }
