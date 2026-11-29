@@ -1,0 +1,53 @@
+{
+  "_note": "Hand-written, not from olly.ee. Texts drafted from the site's own product pages and articles; Olly must check them before publishing. Figures (height, width, thickness, coating) are read from the product data in pages.json.",
+  "katuse-ja-seinaprofiilid": {
+    "compare": {
+      "title": "Milline profiil sobib sinu hoonele?",
+      "lead": "Neli profiilitüüpi kõrvuti: välimus, eelised, sobivad hooned ja peamised mõõdud. Iga tüübi kõik variandid ja tehnilised andmed leiad tootelehelt.",
+      "rows": {
+        "Välimus": {
+          "klassikprofiil": "Sile ja ühtlane joon, kinnitused jäävad peitu.",
+          "kiviprofiil": "Traditsioonilise katusekivi muster.",
+          "TrapetsprofiilT20": "Madal trapetslaine, lihtne ja praktiline.",
+          "TrapetsprofiilT45": "Kõrge trapetslaine, tugev ja jäik."
+        },
+        "Peamised eelised": {
+          "klassikprofiil": "Peidetud kinnitused ja tihe lukusüsteem annavad lekkevaba pinna, mis püsib ilusana aastakümneid.",
+          "kiviprofiil": "Kivikatuse ilme ilma raske kaaluta. Minimaalne hooldusvajadus.",
+          "TrapetsprofiilT20": "Kerge ja kiiresti paigaldatav, hea hinna ja kvaliteedi suhe.",
+          "TrapetsprofiilT45": "Suur kandevõime. Katab suuri pindu kiiresti ja vähese materjalikuluga."
+        },
+        "Sobib": {
+          "klassikprofiil": "Eramud ja modernsed projektid, ka fassaadid.",
+          "kiviprofiil": "Eelkõige viilkatusega eramud.",
+          "TrapetsprofiilT20": "Eramud, abihooned ja tööstushooned. Katused ja seinad.",
+          "TrapetsprofiilT45": "Tööstus-, lao- ja põllumajandushooned. Katused ja seinad."
+        }
+      },
+      "specs": ["Profiili kõrgus", "Kasulik laius", "Materjali paksus", "Pinnakattematerjal"],
+      "foot": "Hind sõltub profiilist, pinnakattest, katuse mõõtudest ja lisaplekkidest. Täpse hinna saad pakkumisest."
+    },
+    "faq": [
+      {"q": "Milline katuseprofiil sobib minu majale?",
+       "a": "Eramutel kasutatakse enamasti Klassik- ja Kiviprofiili, mis annavad katusele viimistletud ilme. Soodne ja mitmekülgne valik on ka madalam trapetsprofiil T20. Korrusmajadele sobivad tugevad trapetsprofiilid ning lao-, tootmis- ja põllumajandushoonetele kõrgema lainega T45."},
+      {"q": "Kas katuse kalle mõjutab profiili valikut?",
+       "a": "Jah. Igal profiilil on minimaalne katusekalle, millest madalamale seda paigaldada ei tohi. Mida laugem katus, seda veekindlamat profiili on vaja: näiteks valtsplekk sobib alates 5 kraadist ja Klassikprofiil 475 alates 8 kraadist. Iga variandi miinimumkalde leiad tootelehelt."},
+      {"q": "Mis on PUR pinnakate?",
+       "a": "PUR on polüuretaanvärvkattega kuumtsingitud terasplekk. Tsingikiht on Z275 (275 g/m²), nähtava külje katte paksus 50 µm, korrosioonikaitseklass RC4 ja UV-klass Ruv3. PUR on ainus Eesti standardis EVS-EN 508-1 nimetatud polüuretaani sisaldav pinnakate.",
+       "link": ["Loe lähemalt PUR pinnakattest", "/uudised/mis-on-pur-pinnakate"]},
+      {"q": "Kas garantii aeg on sama mis katuse eluiga?",
+       "a": "Ei. PUR ja teised sarnased kvaliteetsed pinnakatted tulevad reeglina 20-aastase garantiiga, mis kehtib pinnakattele. Katuse tegelik eluiga sõltub keskkonnast ja kasutusest ning võib olla garantiiajast tunduvalt pikem."},
+      {"q": "Kui kaua teraskatus kestab ja kas see vajab hooldust?",
+       "a": "Teraskatuse keskmine eluiga on umbes pool sajandit. Sile ja mittepoorne pind ei pea niiskust kinni ning takistab sambla kasvu, seega on hooldusvajadus väike."},
+      {"q": "Kas profiile saab kasutada ka seinal?",
+       "a": "Jah. Trapetsprofiilidel T20 ja T45 on eraldi seinavariandid vertikaalseks paigalduseks ning Klassikprofiil 475 sobib nii katusele kui fassaadile."},
+      {"q": "Mida pakkumise küsimiseks lisada?",
+       "a": "Võimalikult täpne info: objekti mõõdud, soovitav profiil, pinnakate ja värvitoon ning millised lisaplekid ja tarvikud on vaja. Joonis, eskiis või foto majast teeb eelarvestamise lihtsamaks. Paanid valmistatakse sinu katuse mõõtude järgi."},
+      {"q": "Kas te mõõdate ja paigaldate ka ise?",
+       "a": "Jah. Pakume tasuta konsultatsiooni ja eelarve koostamist ning käime objektil tasuta mõõtmas. Soovi korral paigaldame katuse ja korraldame kogu töö algusest lõpuni."},
+      {"q": "Kui palju teraskatus maksab?",
+       "a": "Hind sõltub profiilist, pinnakattest, katuse pindalast ja kujust ning vajalikest lisaplekkidest ja tarvikutest. Arvutame laotuse sinu mõõtude järgi ja koostame detailse pakkumise.",
+       "link": ["Küsi pakkumist", "/kusi-pakkumist"]}
+    ]
+  }
+}
