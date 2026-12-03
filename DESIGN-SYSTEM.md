@@ -16,11 +16,12 @@ Version 4.0 (2026-11-27). Breaking changes (renamed or removed token) get a line
 ### Brand
 | Token | Value | Use |
 |---|---|---|
-| `--accent` | `#2346B0` | Primary button, arrow circles, big numbers on dark |
-| `--accent-deep` | `#8a5516` | Accent as text on light grey (stat superscripts, about 4.8:1) |
+| `--accent` | `#1B4F8A` | Primary buttons, header action and focus ring (white button text: 8.3:1) |
+| `--accent-deep` | `#17406D` | Accent text on light surfaces and required-field markers (about 8:1 on `--bg`) |
+| `--accent-photo` | `#6EA0E0` | Brighter blue for the shimmer phrase over dark photos |
+| `--accent-soft` | `#EAF1F8` | Pale blue surface for confirmation messages and selected rows (`--ink` text: about 17:1) |
 | `--green` | `#0f4d1a` | SheldCUBE banner only (subsidiary brand colour) |
 | `--error` / `--error-soft` | `#a1261a` / `#fbe9e6` | Validation messages and invalid fields (text about 7:1 on white) |
-| `--accent-soft` | `#f7e6d5` | Soft amber tile in the proof grid (ink text, about 14:1; `--accent-deep` text about 5:1) |
 
 ### Neutral, light surfaces
 | Token | Value | Use |
@@ -164,7 +165,7 @@ Accessibility: each button has an `aria-label`; the row is a focusable `role="gr
 Highlights the one key phrase in a heading with a light sweep that loops. CSS recreation of the animate-ui `ShimmeringText` (default, no wave): a gradient with `background-clip:text` slides across the words.
 Use: max one phrase per section, 2 to 3 words, in headings only. Currently: "põlvkondi." (hero), "täidame" (proof grid), "Meie lahendus." (CTA).
 Markup: `<span class="shimmer">key phrase</span>` inside the heading. The heading splitter keeps it, gives each word the class and staggers the words by .18s.
-Colours (set per surface with `--sh-base` / `--sh-hi`): on light surfaces base `--accent-deep`, sweep `--ink`; on photo and dark surfaces (`.hero`, `.cta`) base `--accent`, sweep `--white`. The sweep never makes the text lighter than its base on a light surface, so contrast stays at 4.5:1 or more.
+Colours (set per surface with `--sh-base` / `--sh-hi`): on light surfaces base `--accent-deep`, sweep `--ink`; on photo and dark surfaces (`.hero`, `.cta`) base `--accent-photo`, sweep `--white`. The sweep never makes the text lighter than its base on a light surface, so contrast stays at 4.5:1 or more.
 Reduced motion: no animation, plain `--sh-base` text. Not used for body copy, numbers or links.
 
 ### Inner page kit (all pages except the landing page)
@@ -378,7 +379,7 @@ Not covered: the skill's search tool (palettes, font pairings) was not run; app-
 - Structure: sections have no padding of their own. Spacing comes from `main > * + *`. Inner pages are normalised by `page_wrap()` in `build.py` (a head block, content blocks, the CTA), so a new page cannot break the rhythm.
 
 ## Accent rule
-Amber (`--accent`) marks the primary action only: primary buttons, the header button once the page is scrolled, and the single shimmer phrase on the landing page. Tiles, arrows, avatars, tags and check marks are neutral. Overrides sit in the ACCENT RULE block of `site/src/css/components.css`.
+Blue (`--accent`) marks primary buttons, the header button once the page is scrolled, and focus rings. The brighter `--accent-photo` is used for the shimmer phrase over photos. Tiles, arrows, avatars, tags and check marks are neutral. Overrides sit in the ACCENT RULE block of `site/src/css/components.css`.
 
 ## Changelog
 - 4.8 (2026-11-28): images are built light (`build_images` in build.py, needs Pillow): every JPEG/PNG gets WebP at 480, 960 and its own width, and pages use `<picture>` with `srcset`/`sizes` (`picture{display:contents}`, so the `<img>` keeps its place and width/height); badges and logos are cut to twice their display size; CSS background photos use `image-set()`. Resized files are cached in `site/.imgcache`. The image weight of the home page goes from about 6.2 MB to 1.5 MB.
