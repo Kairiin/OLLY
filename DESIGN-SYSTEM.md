@@ -6,7 +6,7 @@ Version 4.0 (2026-11-27). Breaking changes (renamed or removed token) get a line
 ## 1. Principles
 1. **Tokens first.** No new hex, px spacing or timing literal in a component. Add a token instead.
 2. **Light page, dark as emphasis.** Pure-black areas stay small: works band, testimonial cards, footer.
-3. **One accent.** Amber `--accent` marks actions and one highlight per block. Dark text always sits on it.
+3. **One accent.** Orange `--accent` marks actions and one highlight per block. Primary button text is white.
 4. **Round everything the same way.** Cards use the radius scale, buttons are pills, arrow buttons are circles.
 5. **Content never depends on motion.** The page is complete without JS. Nothing animates under `prefers-reduced-motion`.
 6. **The glass look is a choice.** Glass pill nav, rounded cards and the small label chip stay; the owner asked to keep them.
@@ -16,7 +16,7 @@ Version 4.0 (2026-11-27). Breaking changes (renamed or removed token) get a line
 ### Brand
 | Token | Value | Use |
 |---|---|---|
-| `--accent` | `#E09E58` | Primary button, arrow circles, big numbers on dark |
+| `--accent` | `#BF742F` | Primary button, arrow circles, big numbers on dark |
 | `--accent-deep` | `#8a5516` | Accent as text on light grey (stat superscripts, about 4.8:1) |
 | `--green` | `#0f4d1a` | SheldCUBE banner only (subsidiary brand colour) |
 | `--error` / `--error-soft` | `#a1261a` / `#fbe9e6` | Validation messages and invalid fields (text about 7:1 on white) |
@@ -47,7 +47,7 @@ Version 4.0 (2026-11-27). Breaking changes (renamed or removed token) get a line
 Photo overlays: `--scrim` (cards and tiles with a title at the bottom), `--scrim-text` (page headers with a paragraph over the photo), `--scrim-band` (sideways, the CTA band). Do not add new ones without checking text contrast over the photo.
 
 ### Pairing rules
-- Text on `--accent`: `--ink` only (8.2:1).
+- Text on `--accent` primary buttons: `--white`.
 - Text on `--tone`: `--ink` or `--accent-deep`.
 - Text on `--ink` (as a surface) / `--dark2`: `--white`, `--on-dark-2`.
 - `--ink-3` only at 24px and above. It is about 4.6:1 on `--bg`, but it is meant as a quieter tone for large text, not for body copy.
@@ -452,6 +452,6 @@ Every page: one h1, then h2 and h3 without skipping a level. Footer column title
 Product pages end with "Veel kategoorias …" (`siblings_row`, the same `.others` tiles as the category page). The CTA band has a text link to the contact page under its buttons (`.cta-more`, full tap height).
 
 ### Buttons and links (2026-11-27)
-Every amber button carries the arrow (`.btn-go`, added by `go_buttons()` for any `btn btn-accent…` class list); the compact header button (`.nav-cta`) is the one exception. Secondary: `.btn-tone` on light, `.btn-glass` on photos and dark bands.
+Every orange button carries the arrow (`.btn-go`, added by `go_buttons()` for any `btn btn-accent…` class list); the compact header button (`.nav-cta`) is the one exception. Primary button text is white. Secondary: `.btn-tone` on light, `.btn-glass` on photos and dark bands.
 
 Text links, three kinds, one underline offset (`--ul-offset`, .2em): **standalone** links (`.who-links`, `.cta-more`, FAQ and guide links, "Muuda või lisa andmeid") are 600 weight and always underlined; **in-text** links (`.prose a`, office addresses) keep the text weight and are underlined; **navigation** links (breadcrumbs, footer, sales reps) are underlined on hover only. Every link outside running text has a 44px tap height.

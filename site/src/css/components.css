@@ -1,7 +1,7 @@
 .skip{position:absolute;left:1rem;top:-80px;z-index:var(--z-skip);background:var(--ink);color:var(--white);padding:var(--sp-3) var(--sp-4);border-radius:var(--r-pill);font-weight:var(--fw-semibold)}
 .skip:focus-visible{top:1rem}
 .btn{white-space:nowrap;-webkit-tap-highlight-color:transparent;display:inline-flex;align-items:center;gap:var(--sp-2);padding:var(--sp-3) var(--sp-6);border-radius:var(--r-pill);font-weight:var(--fw-semibold);font-size:var(--fs-sm);transition-property:transform,background-color;transition-duration:var(--dur-fast);transition-timing-function:var(--ease-out);cursor:pointer;border:0;font-family:inherit}
-.btn-accent{background:var(--accent);color:var(--ink)}
+.btn-accent{background:var(--accent);color:var(--white)}
 /* secondary button: .btn-tone on light backgrounds, .btn-glass only on photos and dark bands */
 .btn-tone{background:var(--tone);color:var(--ink)}
 .ctl{display:flex;gap:var(--sp-2);margin:var(--sp-5) 0 0 calc(-1 * var(--ctl-pad))}
