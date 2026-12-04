@@ -569,10 +569,9 @@ def variant_html(v, root, cat="", single=False):
         colors = '<div><p class="lbl">Lai värvivalik</p><ul class="dots">' + "".join(
             f'<li><i style="background:{paint(c["hex"])}" aria-hidden="true"></i>{E(c["name"])}</li>' for c in v["colors"]) + "</ul></div>"
     notes = ('<div class="notes">' + "".join(f"<span>{E(n)}</span>" for n in v["notes"]) + "</div>") if v.get("notes") else ""
-    # with data: a card (picture, name); "Loe rohkem" opens the full data in a wide detail view (site.js)
+    # all data is open on the page; the client wants no "Loe rohkem"
     ask = f'<div class="vacts"><a class="btn btn-accent vask" href="{root}kusi-pakkumist.html?teenus={cat}&amp;toode={quote(v["title"])}">Küsi pakkumist selle kohta</a></div>' if (specs and v["title"]) else ""
     det = f'<div class="vdet">{dl}{colors}{notes}{ask}</div>' if specs else f"{dl}{colors}{notes}"
-    more = '<div class="vacts"><button type="button" class="vmore btn btn-tone" aria-expanded="false">Loe rohkem</button></div>' if specs and not single else ""
     if single and not (specs or colors or notes):
         # only pictures on olly.ee: the free side says how to order instead of standing empty
         # the form takes files only when it posts to a server (OLLY_FORM_ENDPOINT); otherwise the drawing goes by e-mail
@@ -581,7 +580,7 @@ def variant_html(v, root, cat="", single=False):
         det = (f'<p class="lbl">Kuidas tellida</p><ol class="steps-mini"><li>{send}</li>'
                '<li>Koostame pakkumise järgmiseks tööpäevaks.</li></ol>'
                f'<div class="vacts"><a class="btn btn-accent" href="{root}kusi-pakkumist.html?teenus={cat}&amp;toode={quote(v["title"])}">{"Saada joonis" if FORM_ENDPOINT else "Küsi pakkumist"}</a></div>')
-    body = f'<div class="vbody">{"<h3>" + E(v["title"]) + "</h3>" if v["title"] else ""}{det}{more}</div>' if (v["title"] or specs or colors or notes) else ""
+    body = f'<div class="vbody">{"<h3>" + E(v["title"]) + "</h3>" if v["title"] else ""}{det}</div>' if (v["title"] or specs or colors or notes) else ""
     return f'<article class="variant{solo}" data-title="{E(v["title"].lower())}">{gallery}{body}</article>'
 
 
@@ -627,8 +626,8 @@ def t_product(slug, d):
     named = [g for g in d["groups"] if g["heading"]]
     outline = '' if d["groups"] and d["groups"][0]["heading"] else '<h2 class="sr">Tootevariandid</h2>'  # keeps h1 > h2 > h3 for variant names
     single = total == 1  # one variant: nothing to choose from, show its details open
-    def kind(g):
-        return " single" if single else " rows" if any(v.get("specs") for v in g["variants"]) else ""
+    def kind(g):  # variants with data: one per row, everything open (pictures left, data right)
+        return " single" if single or any(v.get("specs") for v in g["variants"]) else ""
     groups = outline + "".join(f'<div class="vgroup" data-g="{n}">{"<h2>" + E(g["heading"]) + "</h2>" if g["heading"] else ""}<div class="variants{kind(g)}">{"".join(variant_html(v, root, cat, single) for v in g["variants"])}</div></div>' for n, g in enumerate(d["groups"]))
     tools = ""
     if total > 6:

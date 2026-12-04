@@ -32,51 +32,6 @@
   }
   document.querySelectorAll('.variant').forEach(initGallery);
 
-  var XICON='<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
-  /* variant cards: "Loe rohkem" opens the details in a panel under the card's row. The card stays where it is and no other card moves. */
-  var vcards=[].slice.call(document.querySelectorAll('.variants.rows .variant')),
-      vpanel=document.createElement('section'),vopen=null;
-  vpanel.className='vpanel';vpanel.id='vpanel';vpanel.hidden=true;
-  function rowEnd(v){ // last card in the same grid row as v
-    var end=v;for(var n=v.nextElementSibling;n;n=n.nextElementSibling){if(n===vpanel)continue;if(n.offsetTop!==v.offsetTop)break;end=n}return end;
-  }
-  function closeV(focus){
-    if(!vopen)return;var v=vopen,b=v.querySelector('.vmore');
-    var d=vpanel.querySelector('.vdet');d._kids.forEach(function(k){d.appendChild(k)}); // restore the source order
-    v.querySelector('.vbody').insertBefore(d,b.parentNode);d.hidden=true;
-    v.classList.remove('on');b.setAttribute('aria-expanded','false');b.textContent='Loe rohkem';
-    vpanel.hidden=true;vpanel.innerHTML='';vopen=null;if(focus)b.focus();
-  }
-  function openV(v){
-    closeV(false);vopen=v;
-    var gallery=v.querySelector('.vgal'),h=v.querySelector('h3'),d=v.querySelector('.vdet'),b=v.querySelector('.vmore');
-    vpanel.setAttribute('aria-label',h?h.textContent:'Variandi andmed');
-    vpanel.innerHTML='<div class="vp-head"><h3 tabindex="-1"></h3><button type="button" class="vp-close btn btn-tone"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>Sulge</button></div><div class="vp-media"></div><div class="vp-info"></div>';
-    var m=vpanel.querySelector('.vp-media');
-    if(gallery){var c=gallery.cloneNode(true);m.appendChild(c);initGallery(c)}
-    vpanel.querySelector('h3').textContent=h?h.textContent:'';
-    // balance the two columns: benefits under the pictures; technical data, colours and the quote button on the right
-    d._kids=[].slice.call(d.children);
-    d._kids.forEach(function(k){if(k.matches('.perks-h,.perks'))m.appendChild(k)});
-    d.hidden=false;vpanel.querySelector('.vp-info').appendChild(d);
-    vpanel.querySelector('.vp-close').addEventListener('click',function(){closeV(true)});
-    v.classList.add('on');b.setAttribute('aria-expanded','true');b.innerHTML=XICON+'Sulge';
-    rowEnd(v).after(vpanel);vpanel.hidden=false;
-    var r=vpanel.getBoundingClientRect();
-    if(r.top>innerHeight*.6)window.scrollBy({top:r.top-innerHeight*.3,behavior:calm?'auto':'smooth'});
-    vpanel.querySelector('h3').focus({preventScroll:true});
-  }
-  vcards.forEach(function(v){
-    var b=v.querySelector('.vmore');if(!b)return;
-    v.querySelector('.vdet').hidden=true;b.setAttribute('aria-controls','vpanel');
-    b.addEventListener('click',function(e){e.stopPropagation();vopen===v?closeV(true):openV(v)});
-    v.addEventListener('click',function(e){if(!e.target.closest('a,button'))b.click()}); // the whole card opens it
-  });
-  if(vcards.length){
-    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&vopen&&vpanel.contains(document.activeElement))closeV(true)});
-    var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){if(vopen)rowEnd(vopen).after(vpanel)},150)});
-  }
-
   /* product variants: filter by group (names are few and specific, so no search) */
   var gbar=document.getElementById('vgroups');
   if(gbar){

@@ -492,35 +492,13 @@ section[id]{scroll-margin-top:var(--sp-10)}
 .cmp td{position:relative}
 .cmp-v{display:inline-flex;align-items:center;gap:var(--sp-2)}
 .cmp .tip{top:calc(100% - var(--sp-2));left:var(--sp-3);width:18rem;white-space:normal;font-weight:var(--fw-regular)}
-/* VARIANT CARDS: three across with picture, name and the deciding facts. "Loe rohkem" (or a click on the card) opens the details in .vpanel under the card's row; the clicked card and its row stay put, rows below move down. */
-.variants.rows{grid-template-columns:repeat(3,minmax(0,1fr))}
-.variants.rows .variant{display:flex;flex-direction:column;gap:var(--sp-4);padding:var(--sp-4);cursor:pointer}
-.variants.rows .variant .thumbs,.variants.rows .variant .vbar,.variants.rows .variant .vnav{display:none}
-.variants.rows .variant .vbody{flex:1;gap:var(--sp-3)}
-.variants.rows .variant .vbody h3{font-size:var(--fs-md);line-height:var(--lh-snug);min-height:2.5em} /* two lines kept, so the spec boxes start on one line */
-.variants.rows .variant .vbody>.vacts{margin-top:auto}
-.variants.rows .variant.on{background:var(--tone)} /* the open card: a quiet tint, no frame */
-/* deciding facts on the closed card: one fact per row (label left, value right) in a tinted block, like a short spec table */
-.vpanel{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp-5) var(--sp-7);align-items:start;padding:var(--sp-5);background:var(--white);border-radius:var(--r-lg)}
-.vpanel[hidden]{display:none}
-.btn .i{width:var(--icon);height:var(--icon);flex:none}
-.vp-info .vacts{display:flex;justify-content:flex-end} /* the closing action of the panel sits at the right edge */
-/* ONE VARIANT: nothing to choose from, so the details show open right away (pictures left, data right); no card, no "Loe rohkem" */
+/* VARIANTS WITH DATA: everything open right away, one per row (pictures left, data right) */
 .variants.single{grid-template-columns:minmax(0,1fr)}
 .variants.single .variant{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp-5) var(--sp-7);align-items:start;padding:var(--sp-5)}
 .variants.single .vbody{align-self:stretch;display:flex;flex-direction:column;gap:var(--sp-5)}
 .variants.single .vbody h3{font-size:var(--fs-h3);letter-spacing:var(--ls-snug);line-height:var(--lh-snug)}
 @media(max-width:980px){.variants.single .variant{grid-template-columns:minmax(0,1fr);padding:var(--sp-4)}}
-.vp-media,.vp-info{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
-.vp-head{grid-column:1/-1;display:flex;align-items:flex-start;justify-content:space-between;gap:var(--sp-4)}
-.vp-head h3{font-size:var(--fs-h3);letter-spacing:var(--ls-snug);line-height:var(--lh-snug)}
-.vp-head h3:focus{outline:none}
 .vdet{display:flex;flex-direction:column;gap:var(--sp-4)}
-.vdet[hidden]{display:none}
-@media(prefers-reduced-motion:no-preference){.vpanel:not([hidden]){animation:vp-in var(--dur-mid) var(--ease-out)}}
-@keyframes vp-in{from{opacity:0;transform:translateY(calc(-1 * var(--sp-2)))}}
-@media(max-width:980px){.variants.rows{grid-template-columns:repeat(2,minmax(0,1fr))}.vpanel{grid-template-columns:minmax(0,1fr);gap:var(--sp-5);padding:var(--sp-4)}}
-@media(max-width:640px){.variants.rows{grid-template-columns:minmax(0,1fr)}.variants.rows .variant.on{display:none}} /* one column: the panel takes the card's place */
 /* PROFILE GUIDE: profile types side by side on the category page; first column stays in view when the table scrolls sideways */
 .guide-lead{max-width:62ch;margin:calc(-1 * var(--sp-5)) 0 var(--sp-7);color:var(--muted)}
 .guide-wrap{overflow-x:auto;border-radius:var(--r-lg);background:var(--white)}
@@ -634,7 +612,7 @@ section[hidden]{display:none}
 /* quote form: optional fields behind "Lisa täpsemad andmed"; a prefilled product shows as a summary line */
 .variants.single .variant.solo{grid-template-columns:minmax(0,1fr);padding:0;background:none}
 /* label above a list or table inside the detail view: 8px to its content (the flex gap alone would leave 40px) */
-.vdet>.lbl+*,.vp-media>.lbl+*{margin-top:calc(-1 * var(--sp-4))}
+.vdet>.lbl+*{margin-top:calc(-1 * var(--sp-4))}
 /* example text in empty fields: grey, so it never reads as filled in */
 .form ::placeholder{color:var(--muted);opacity:.75}
 /* numbered order steps on a variant with no data */
@@ -643,9 +621,6 @@ section[hidden]{display:none}
 .steps-mini li::before{content:counter(st);flex:none;width:1.75rem;height:1.75rem;border-radius:50%;background:var(--tone);display:grid;place-items:center;font-weight:var(--fw-semibold);font-size:var(--fs-sm)}
 .variant.solo .vbody{display:grid;align-content:start;gap:var(--sp-5)}
 /* the panel's ask button sits in the bottom-right corner of the panel, however short the data */
-.vp-info{align-self:stretch}
-.vp-info>.vdet{flex:1;display:flex;flex-direction:column}
-.vp-info>.vdet>.vacts:last-child{margin-top:auto;padding-top:var(--sp-4)}
 .variants.single .vbody>.vacts:last-child{margin-top:auto;justify-content:flex-end;display:flex}
 /* COOKIE CONSENT (only with Google Analytics): a small card bottom-left; both answers have the same weight */
 .consent{position:fixed;left:var(--gap);bottom:var(--gap);z-index:var(--z-nav);max-width:min(26rem,calc(100% - 2 * var(--gap)));padding:var(--sp-5);background:var(--white);color:var(--ink);border-radius:var(--r-lg);box-shadow:var(--shadow-float);display:grid;gap:var(--sp-4)} /* taste-skill-ignore */
