@@ -147,7 +147,7 @@ DOC_IDS = {"Paigaldusjuhendid": "paigaldusjuhendid", "Kasutus- ja hooldusjuhendi
 
 def go_buttons(page):
     """Primary buttons: the label and a plain diagonal arrow."""
-    # every amber button gets the arrow, except the compact header button
+    # every primary button gets the arrow, except the compact header button
     def f(m):
         label = re.sub(r"\s*(?:<span[^>]*>→</span>|→)\s*$", "", m.group(3)).strip()
         return f'<a class="btn btn-accent btn-go{m.group(1)}"{m.group(2)}><span class="bt">{label}</span><span class="bd" aria-hidden="true">↗</span></a>'
@@ -525,7 +525,15 @@ def spec_row(s, val):
             f'<span aria-hidden="true">i</span></button></dt><dd>{val(s["v"])}</dd><p class="tip" id="stip-{n}" role="note" hidden>{E(s["tip"])}</p></div>')
 
 
-def variant_html(v, root, cat="", single=False):
+def perk_list(v):
+    return [p for s in v.get("specs") or [] if s["k"] == "Eelised" for p in s["v"].split("\n") if p.strip()]
+
+
+def perks_html(items):
+    return '<p class="lbl perks-h">Eelised</p><ul class="ticks perks">' + "".join(f"<li>{E(p)}</li>" for p in items) + "</ul>"
+
+
+def variant_html(v, root, cat="", single=False, shared=()):
     """One product variant as on olly.ee: pictures with captions, the full technical data, named colours and notes."""
     imgs = [dict(i, alt=i["alt"] or i["cap"] or (f'{v["title"]}, pilt {n + 1}' if v["title"] else "")) for n, i in enumerate(v["images"])]
     specs = v.get("specs") or []
@@ -555,13 +563,13 @@ def variant_html(v, root, cat="", single=False):
         return '<dl class="specs">' + "".join(
             spec_row(s, val) for s in items) + "</dl>"
     # all technical data in the source order, each note behind its info button; benefits as a list
-    perks = [s for s in specs if s["k"] == "Eelised"]
-    rest = [s for s in specs if s not in perks]
+    rest = [s for s in specs if s["k"] != "Eelised"]
     dl = ""
     if specs:
         # decision order: why this one (benefits) first, then the full technical data
-        if perks:
-            dl = '<p class="lbl perks-h">Eelised</p><ul class="ticks perks">' + "".join(f"<li>{E(p)}</li>" for p in perks[0]["v"].split("\n") if p.strip()) + "</ul>"
+        own = [p for p in perk_list(v) if p not in shared]  # shared benefits are listed once, above the variants
+        if own:
+            dl = perks_html(own)
         dl += '<h4 class="lbl">Tehnilised andmed</h4>' + (rows(rest) if rest else "")
 
     colors = ""
@@ -628,7 +636,11 @@ def t_product(slug, d):
     single = total == 1  # one variant: nothing to choose from, show its details open
     def kind(g):  # several variants with data: two side by side, everything open
         return " single" if single else " pairs" if any(v.get("specs") for v in g["variants"]) else ""
-    groups = outline + "".join(f'<div class="vgroup" data-g="{n}">{"<h2>" + E(g["heading"]) + "</h2>" if g["heading"] else ""}<div class="variants{kind(g)}">{"".join(variant_html(v, root, cat, single) for v in g["variants"])}</div></div>' for n, g in enumerate(d["groups"]))
+    # benefits that every variant with benefits has: said once for the whole page
+    lists = [l for g in d["groups"] for v in g["variants"] if (l := perk_list(v))]
+    shared = [p for p in lists[0] if all(p in l for l in lists)] if len(lists) > 1 else []
+    common = f'<div class="shared-perks">{perks_html(shared)}</div>' if shared else ""
+    groups = outline + "".join(f'<div class="vgroup" data-g="{n}">{"<h2>" + E(g["heading"]) + "</h2>" if g["heading"] else ""}<div class="variants{kind(g)}">{"".join(variant_html(v, root, cat, single, shared) for v in g["variants"])}</div></div>' for n, g in enumerate(d["groups"]))
     tools = ""
     if total > 6:
         chips = ""
@@ -643,7 +655,7 @@ def t_product(slug, d):
     docs = dark_band(f'<h2 class="sec-h">Paigaldusjuhendid ja dokumendid</h2><p class="sec-lead">{E(d["docs_lead"])}</p>{docs_grid(d["docs"])}') if d["docs"] else ""
     body = f'''<div class="wrap">{crumbs([("Tooted", "/tooted"), (P[cat]["title"], "/" + cat), (d["h1"], "/" + slug)], depth)}
 <div class="ph"><h1>{E(d["h1"])}</h1><div><div>{lead}</div><div class="acts"><a class="btn btn-accent" href="{rel('/kusi-pakkumist', depth)}?teenus={cat}&amp;toode={quote(d["h1"])}">Küsi pakkumist</a></div></div></div></div>
-<section><div class="wrap">{tools}{groups}{cmp_dialog}
+<section><div class="wrap">{common}{tools}{groups}{cmp_dialog}
 <nav class="page-nav" aria-label="Edasi"><a href="{rel("/" + cat, depth)}">{icon("arrow-up-left")}Tagasi: {E(P[cat]["title"])}</a><a href="{rel("/tooted", depth)}">Kõik tooted{icon("arrow-up-right")}</a></nav></div></section>{docs}{siblings_row(cat, slug, depth)}{cta_band(depth)}'''
     title = d["title"] if d["title"] != P[cat]["title"] else d["title"] + ": tootevalik"  # a product named like its category gets its own title
     return document(title, d["desc"], page_wrap(body, "../" + next((k["image"] for k in P[cat]["cards"] if k["href"].strip("/") == slug), CAT_HERO.get(cat) or P[cat]["hero"] or P[cat]["cards"][0]["image"])), depth)  # the product's own photo

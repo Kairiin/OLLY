@@ -134,8 +134,8 @@ footer .k .top{margin-bottom:var(--sp-6);display:flex;flex-direction:column;gap:
   .btn-tone:hover{background:var(--tone-hover);transform:translateY(-2px)}
   .pill a:hover{background:var(--glass-hi)}
   .tile:hover .go,.ncard:hover .go{transform:translate(2px,-2px)}
-  footer li a:hover,footer .k a:hover{color:var(--accent)}
-  .f-bottom a:hover{color:var(--accent)}
+  footer li a:hover,footer .k a:hover{color:var(--accent-photo)}
+  .f-bottom a:hover{color:var(--accent-photo)}
 }
 .btn:not(:disabled):active{transform:scale(.96)}
 .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:calc(var(--z-behind) - 1);transition:transform var(--dur-slow) var(--ease-slow)}
@@ -174,7 +174,7 @@ footer li a,footer .k .top a{display:inline-flex;align-items:center;min-height:v
 .quote-car[data-ready] .qslide{grid-area:1/1}
 .qslide{display:flex;flex-direction:column;justify-content:space-between;gap:var(--sp-6);transition:opacity var(--dur-mid) var(--ease-out),visibility 0s}
 .qslide blockquote{font-size:var(--fs-quote);line-height:var(--lh-snug);letter-spacing:var(--ls-snug);max-width:34em}
-/* PRIMARY BUTTON: one amber pill with a dark round arrow inside it. On hover the dark circle grows to fill the whole button, so it reads as one control. */
+/* PRIMARY BUTTON: one blue pill with a dark round arrow inside it. On hover the dark circle grows to fill the whole button, so it reads as one control. */
 .btn-go .bt{white-space:nowrap}
 .btn-go .bd{flex:none;display:grid;place-items:center;transition:transform var(--dur) var(--ease-out)}
 @media (hover:hover){
@@ -195,7 +195,7 @@ footer li a,footer .k .top a{display:inline-flex;align-items:center;min-height:v
   .mq-track{animation:none;flex-wrap:wrap;min-width:0}
   .mq-track[aria-hidden]{display:none}
 }
-/* HEADER: two colours only. Solid ink pills (burger + logo together, or logo and links) and one amber button. Readable on any photo, no glass. */
+/* HEADER: two colours only. Solid ink pills (burger + logo together, or logo and links) and one blue button. Readable on any photo, no glass. */
 .logo,.pill{background:var(--glass-dark);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 nav.top .nav-cta{padding:var(--sp-3) var(--sp-6)}
 @media(max-width:980px){
@@ -498,11 +498,13 @@ section[id]{scroll-margin-top:var(--sp-10)}
 .variants.single .vbody h3{font-size:var(--fs-h3);letter-spacing:var(--ls-snug);line-height:var(--lh-snug)}
 @media(max-width:980px){.variants.single .variant{grid-template-columns:minmax(0,1fr);padding:var(--sp-4)}}
 .vdet{display:flex;flex-direction:column;gap:var(--sp-4)}
+.shared-perks{display:grid;gap:var(--sp-3);margin-bottom:var(--sp-7)}
 /* several variants: two side by side (picture on top, data below), quote buttons on one line */
 .variants.pairs{grid-template-columns:repeat(2,minmax(0,1fr))}
 .variants.pairs .vbody,.variants.pairs .vdet{flex:1;display:flex;flex-direction:column}
 .variants.pairs .vbody h3{font-size:var(--fs-h3);letter-spacing:var(--ls-snug);line-height:var(--lh-snug)}
 .variants.pairs .vdet>.vacts{margin-top:auto}
+.vdet>.vacts{justify-content:flex-end} /* the closing action sits at the right edge */
 @media(max-width:980px){.variants.pairs{grid-template-columns:minmax(0,1fr)}}
 /* PROFILE GUIDE: profile types side by side on the category page; first column stays in view when the table scrolls sideways */
 .guide-lead{max-width:62ch;margin:calc(-1 * var(--sp-5)) 0 var(--sp-7);color:var(--muted)}

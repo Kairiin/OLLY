@@ -18,7 +18,7 @@ Version 4.0 (2026-11-27). Breaking changes (renamed or removed token) get a line
 |---|---|---|
 | `--accent` | `#1B4F8A` | Primary buttons, header action and focus ring (white button text: 8.3:1) |
 | `--accent-deep` | `#17406D` | Accent text on light surfaces and required-field markers (about 8:1 on `--bg`) |
-| `--accent-photo` | `#6EA0E0` | Brighter blue for the shimmer phrase over dark photos |
+| `--accent-photo` | `#6EA0E0` | Brighter blue for the shimmer phrase over dark photos; footer link hover |
 | `--accent-soft` | `#EAF1F8` | Pale blue surface for confirmation messages and selected rows (`--ink` text: about 17:1) |
 | `--green` | `#0f4d1a` | SheldCUBE banner only (subsidiary brand colour) |
 | `--error` / `--error-soft` | `#a1261a` / `#fbe9e6` | Validation messages and invalid fields (text about 7:1 on white) |
@@ -193,7 +193,7 @@ Defined in `site/src/css/components.css` and `pages.css`; same tokens as the lan
 Slow moving row of names and logos that Olly itself publishes: customers (AS Lasita, Briketipoisid OÜ, RAO Metall OÜ, Terminal) and partners named in its documents and articles (AJV-Machine Oy, Roto, Klöber, Gunnebo, VTT Expert Services, Bureau Veritas). Logos are shown only where found on the company's own site (Lasita, Briketipoisid, RAO Metall, AJV-Machine, Roto); the rest are text. Logos are grey (`grayscale`), white ones are turned dark. Pauses on hover and focus; with reduced motion it is a static wrapped list. The second copy of the list is `aria-hidden`. The logos belong to their owners: get permission before launch.
 
 ### Product variants (all data open)
-No "Loe rohkem" (client feedback): every variant with data is shown in full, two side by side (`.pairs`, one per row below 980px), gallery on top and data below; a product with one variant keeps gallery left, data right: name, benefits (`.perks`), all technical data with notes behind info buttons, colours, notes and "Küsi pakkumist selle kohta" (opens the form with this variant chosen). Groups without data (accessories) stay as plain cards. No name search; pages with several groups get group chips. Classes: `vgal`, `vacts`, `vask`, `perks`, `perks-h`.
+No "Loe rohkem" (client feedback): every variant with data is shown in full, two side by side (`.pairs`, one per row below 980px), gallery on top and data below; a product with one variant keeps gallery left, data right: name, own benefits (`.perks`; those every variant shares are listed once above the variants, `.shared-perks`), all technical data with notes behind info buttons, colours, notes and "Küsi pakkumist selle kohta" (opens the form with this variant chosen). Groups without data (accessories) stay as plain cards. No name search; pages with several groups get group chips. Classes: `vgal`, `vacts`, `vask`, `perks`, `perks-h`.
 
 ### Gallery `.vgal`
 The picture keeps its own proportions (`aspect-ratio` from the image size, no empty bands). Arrow buttons on the picture (`.vnav.prev` / `.vnav.next`, 44px glass circles, loop at the ends), under it the position and caption (`.vbar`: `.vpos` "2 / 5" and `.vcap`, `aria-live`), then small thumbnails (`.thumb`, 56px, `aria-pressed`, scroll sideways) that show what comes next.
@@ -272,7 +272,7 @@ Image card and dark text card joined as one unit with the same height and a shar
 Photo with a left dark gradient, h2, sentence and two buttons: primary "Küsi pakkumist" (olly.ee quote form) and glass "Kirjuta e-kiri" (mailto).
 
 ### Footer
-`--ink`, five columns. Links `--on-dark-2`, hover amber. Link rows have 4px vertical padding for a larger tap area.
+`--ink`, five columns. Links `--on-dark-2`, hover `--accent-photo`. Link rows have 4px vertical padding for a larger tap area.
 
 ## Class reference (layers and families)
 
