@@ -921,7 +921,7 @@ def t_quote(slug, d):
             + field("area", "Katuse pindala, m²", inp("area", 'inputmode="decimal" autocomplete="off"') + '<p class="hint">Ligikaudne arv sobib. Kui ei tea, jäta tühjaks.</p>')
             + "</fieldset></fieldset>")
     # drawings go in the form when it has a server to receive them, otherwise in the reply email
-    att = "Joonised, fotod ja mõõdulehed saad lisada allpool." if FORM_ENDPOINT or not PROD else "Joonised, fotod ja mõõdulehed lisa vastuskirjale."
+    att = "Joonised, fotod ja mõõdulehed saad lisada allpool." if FORM_ENDPOINT else "Joonised, fotod ja mõõdulehed lisa vastuskirjale."
     # one short page: required fields first, the roof details open only on "Jah, tean", the rest is optional and always visible
     fields = (field("name", "Nimi", inp("name", 'autocomplete="name" placeholder="Mari Maasikas"', True), True)
               + field("email", "E-posti aadress", inp("email", 'type="email" inputmode="email" autocomplete="email" placeholder="nimi@näide.ee"', True), True)
@@ -938,7 +938,7 @@ def t_quote(slug, d):
 <div class="ph"><h1>Küsi personaalset katusepakkumist</h1><p class="lede-p">Kirjelda, mida vajad, ja koostame sulle pakkumise. Eelistad rääkida? Helista <a class="ul" href="tel:{CONTACT['tel']}">{CONTACT['phone']}</a>, tööpäeviti 9.00–17.00.</p></div>
 <section id="vorm"><div class="formrow"><form class="form" id="quoteForm" novalidate data-endpoint="{E(FORM_ENDPOINT)}"{FORM_MODE}>
 <p class="full hint form-intro">Tärniga (<span class="req" aria-hidden="true">*</span>) märgitud väljad on kohustuslikud, ülejäänud võid jätta tühjaks. Vastame järgmiseks tööpäevaks.</p>
-{fields}<div class="hp" aria-hidden="true"><label>Jäta see väli tühjaks<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div><div class="full fld" id="fileField" hidden><div class="lblrow"><label for="files">Lisa failid</label></div><input id="files" name="attachments" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.heic,.dwg,.dxf"><p class="hint">Joonised, fotod ja mõõdulehed: PDF, JPG, PNG, HEIC, DWG või DXF.</p></div><p class="full hint">Päringu esitamisega nõustud, et Olly Terasprofiilid töötleb sinu esitatud andmeid pakkumise koostamiseks ja sinuga ühenduse võtmiseks. Loe lähemalt <a class="ul" href="{rel('/privaatsus', depth)}">privaatsuspoliitikast</a>.</p>
+{fields}<div class="hp" aria-hidden="true"><label>Jäta see väli tühjaks<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div><div class="full fld" id="fileField"><div class="lblrow"><label for="files">Lisa failid</label></div><input id="files" name="attachments" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.heic,.dwg,.dxf"><p class="hint">Joonised, fotod ja mõõdulehed: PDF, JPG, PNG, HEIC, DWG või DXF.{"" if FORM_ENDPOINT else " Demo: faile veel ei saadeta, lisa need e-kirjale."}</p></div><p class="full hint">Päringu esitamisega nõustud, et Olly Terasprofiilid töötleb sinu esitatud andmeid pakkumise koostamiseks ja sinuga ühenduse võtmiseks. Loe lähemalt <a class="ul" href="{rel('/privaatsus', depth)}">privaatsuspoliitikast</a>.</p>
 <p class="full form-err" id="formErr" role="alert" hidden>Mõni väli vajab täitmist. Kontrolli märgitud välju.</p>
 <div class="full"><button class="btn btn-accent" type="submit">Saada päring</button></div>
 <div class="full form-ok" role="status"><h2>Päring jõudis meieni</h2><p>Aitäh! Vaatame sinu päringu üle ja vastame järgmiseks tööpäevaks.</p></div>
