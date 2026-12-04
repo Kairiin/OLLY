@@ -80,3 +80,18 @@
     box.hidden=false;box.querySelector('button').focus();
   });
 })();
+
+/* the clicked card's photo takes the "hero" name, so it morphs into the next page's photo head */
+(function(){
+  var link,named=[];
+  function name(el,v){el.style.viewTransitionName=v;named.push(el)}
+  addEventListener('click',function(e){link=e.target.closest('a')},true);
+  addEventListener('pageswap',function(e){
+    var img=link&&link.querySelector('img');
+    if(!e.viewTransition||!img||!e.activation||link.href!==e.activation.entry.url)return;
+    var head=document.querySelector('.cat-hero');
+    if(head)name(head,'none'); // two elements with one name would cancel the transition
+    name(img,'hero');
+  });
+  addEventListener('pageshow',function(){named.forEach(function(el){el.style.viewTransitionName=''});named=[];link=null}); // back button restores the old page
+})();

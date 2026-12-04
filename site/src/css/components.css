@@ -671,3 +671,11 @@ footer .f-link{background:none;border:0;padding:0;font:inherit;font-size:var(--f
 .rbar{height:3px;margin:var(--sp-6) clamp(var(--sp-5),4vw,3.5rem) 0 0;border-radius:var(--r-pill);background:var(--glass);overflow:hidden}
 .rbar span{display:block;height:100%;width:30%;border-radius:inherit;background:var(--white)}
 @media(hover:hover) and (pointer:fine){.wrow{cursor:grab}.wrow.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}}
+
+/* card photo grows into the next page's photo head (browsers without view transitions just navigate) */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  .cat-hero{view-transition-name:hero}
+  ::view-transition-group(hero){overflow:clip;border-radius:var(--r-xl);animation-duration:.55s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+  ::view-transition-old(hero),::view-transition-new(hero){height:100%;object-fit:cover}
+}
