@@ -216,10 +216,8 @@ def nav_html(depth, home=False, cur=()):
         subs = ""
         if t == "Tooted":
             subs = "".join(f'<a class="sub" href="{ch}"{at(ct, 1) if cur[:1] == ["Tooted"] else ""}>{E(ct)}</a>' for ct, ch in cat_links)
-        if t == "Ettevõttest":
-            subs = f'<a class="sub" href="{rel("/ettevottest", depth)}#tehtud-tood">Tehtud tööd</a>'
         if subs:  # parent link plus a chevron that opens its sub-links
-            sid = "menu-sub-" + ("tooted" if t == "Tooted" else "firma")
+            sid = "menu-sub-tooted"
             panel += f'<div class="menu-row"><a href="{h}"{at(t, 0)}>{t}</a><button type="button" class="menu-toggle" aria-expanded="false" aria-controls="{sid}" aria-label="Näita: {t}"></button></div><div class="menu-sub" id="{sid}" hidden>{subs}</div>'
         else:
             panel += f'<a href="{h}"{at(t, 0)}>{t}</a>'
