@@ -236,10 +236,9 @@ nav.top .nav-cta{padding:var(--sp-3) var(--sp-6)}
 .specs{display:grid}
 .specs>div:first-child{border-radius:var(--r-md) var(--r-md) 0 0}
 .specs>div:last-child{border-radius:0 0 var(--r-md) var(--r-md)} /* rounded rows instead of overflow:hidden, so an info note can open past the table */
-.specs div{position:relative;display:grid;grid-template-columns:fit-content(60%) minmax(0,1fr);gap:var(--sp-4);padding:var(--sp-2) var(--sp-3);font-size:var(--fs-sm);align-items:baseline}
+.specs div{position:relative;display:grid;grid-template-columns:fit-content(60%) minmax(0,1fr);gap:var(--sp-4);padding:var(--sp-2) var(--sp-3);font-size:var(--fs-sm);align-items:center}
 .specs>div:nth-child(odd){background:var(--bg)}
-.specs dt{color:var(--muted);display:flex;align-items:flex-start;gap:var(--sp-2)}
-.specs dt .info{margin-top:calc((1lh - 1.5rem) / 2)} /* centred on the first line, not on a wrapped label */
+.specs dt{color:var(--muted);display:flex;align-items:center;gap:var(--sp-2)}
 .specs dd{text-align:right;font-weight:var(--fw-medium)}
 .lbl{font-size:var(--fs-sm);font-weight:var(--fw-semibold);color:var(--muted);margin-bottom:var(--sp-2)}
 .notes{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
