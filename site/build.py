@@ -626,8 +626,8 @@ def t_product(slug, d):
     named = [g for g in d["groups"] if g["heading"]]
     outline = '' if d["groups"] and d["groups"][0]["heading"] else '<h2 class="sr">Tootevariandid</h2>'  # keeps h1 > h2 > h3 for variant names
     single = total == 1  # one variant: nothing to choose from, show its details open
-    def kind(g):  # variants with data: one per row, everything open (pictures left, data right)
-        return " single" if single or any(v.get("specs") for v in g["variants"]) else ""
+    def kind(g):  # several variants with data: two side by side, everything open
+        return " single" if single else " pairs" if any(v.get("specs") for v in g["variants"]) else ""
     groups = outline + "".join(f'<div class="vgroup" data-g="{n}">{"<h2>" + E(g["heading"]) + "</h2>" if g["heading"] else ""}<div class="variants{kind(g)}">{"".join(variant_html(v, root, cat, single) for v in g["variants"])}</div></div>' for n, g in enumerate(d["groups"]))
     tools = ""
     if total > 6:
