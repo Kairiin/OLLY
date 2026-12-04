@@ -212,7 +212,7 @@
     f.addEventListener('input',started);
     var prod=items.join(' | ');
     var ENDPOINT=f.dataset.endpoint||'',fileField=document.getElementById('fileField'),okBox=f.querySelector('.form-ok'),fe=document.getElementById('formErr');
-    if(ENDPOINT&&fileField)fileField.hidden=false;
+    if((ENDPOINT||f.dataset.demo)&&fileField)fileField.hidden=false;  // preview shows it too; a mailto link cannot carry files
     var OK_T='Päring jõudis meieni',OK_P='Aitäh! Vaatame sinu päringu üle ja vastame järgmiseks tööpäevaks.';
     var done=function(title,text){okBox.querySelector('h2').textContent=title;okBox.querySelector('p').textContent=text;f.classList.add('sent');okBox.scrollIntoView({block:'nearest'})};
     f.addEventListener('submit',function(e){

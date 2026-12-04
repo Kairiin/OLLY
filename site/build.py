@@ -921,7 +921,7 @@ def t_quote(slug, d):
             + field("area", "Katuse pindala, m²", inp("area", 'inputmode="decimal" autocomplete="off"') + '<p class="hint">Ligikaudne arv sobib. Kui ei tea, jäta tühjaks.</p>')
             + "</fieldset></fieldset>")
     # drawings go in the form when it has a server to receive them, otherwise in the reply email
-    att = "Joonised, fotod ja mõõdulehed saad lisada allpool." if FORM_ENDPOINT else "Joonised, fotod ja mõõdulehed lisa vastuskirjale."
+    att = "Joonised, fotod ja mõõdulehed saad lisada allpool." if FORM_ENDPOINT or not PROD else "Joonised, fotod ja mõõdulehed lisa vastuskirjale."
     # one short page: required fields first, the roof details open only on "Jah, tean", the rest is optional and always visible
     fields = (field("name", "Nimi", inp("name", 'autocomplete="name" placeholder="Mari Maasikas"', True), True)
               + field("email", "E-posti aadress", inp("email", 'type="email" inputmode="email" autocomplete="email" placeholder="nimi@näide.ee"', True), True)
