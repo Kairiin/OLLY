@@ -128,7 +128,7 @@ Rule: motion only where it gives something. Allowed: feedback on controls (hover
 | `--dur-slow` | .8s | Not used now (kept for future) |
 | `--dur-count` | 1.2s | Figure count-up (`.stat`), read by site.js |
 | `--dur-shimmer` | 2.4s | One sweep of the shimmer highlight (loops) |
-| `--ease-out` | ease-out | Short transitions |
+| `--ease-out` | cubic-bezier(.22,1,.36,1) | Short transitions |
 | `--ease-slow` | cubic-bezier(.2,0,0,1) | Not used now |
 
 No animation libraries are loaded (GSAP, ScrollTrigger and Lenis were removed on 2026-11-23). Under `prefers-reduced-motion`: transitions drop to about 0, `scroll-behavior` is `auto`, shimmer stops, carousel buttons jump.

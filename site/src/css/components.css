@@ -49,7 +49,7 @@ nav.top{position:fixed;top:calc(var(--gutter) + var(--sp-4));left:calc(var(--gut
 .tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;color:var(--white);border-radius:var(--r-lg);isolation:isolate}
 .tile::before{content:"";position:absolute;inset:0;z-index:var(--z-behind);background:var(--scrim)} /* taste-skill-ignore */
 .tile h3{letter-spacing:var(--ls-snug);line-height:var(--lh-tight)}
-.tile .go{position:absolute;top:var(--sp-4);right:var(--sp-4);width:var(--tap);height:var(--tap);display:grid;place-items:center;border-radius:50%;background:var(--white);color:var(--ink);font-size:var(--fs-md);font-weight:var(--fw-semibold);transition:transform var(--dur)}
+.tile .go{position:absolute;top:var(--sp-4);right:var(--sp-4);width:var(--tap);height:var(--tap);display:grid;place-items:center;border-radius:50%;background:var(--white);color:var(--ink);font-size:var(--fs-md);font-weight:var(--fw-semibold);transition:transform var(--dur) var(--ease-out)}
 .tile.lg{height:clamp(18.75rem,32vw,25rem);padding:var(--sp-7)}
 .tile.lg h3{font-size:var(--fs-h2)}
 .tile.lg p{margin-top:var(--sp-2);font-size:var(--fs-sm);max-width:44ch;opacity:.92}
@@ -61,7 +61,7 @@ nav.top{position:fixed;top:calc(var(--gutter) + var(--sp-4));left:calc(var(--gut
 .tile.md h2,.tile.md h3{font-size:var(--fs-h3);letter-spacing:var(--ls-snug);line-height:var(--lh-tight)}
 .tile.md p{margin-top:var(--sp-2);font-size:var(--fs-sm);max-width:40ch;color:var(--on-photo)}
 .nimg{position:relative;display:block}
-.nimg .go{position:absolute;top:var(--sp-4);right:var(--sp-4);width:var(--tap);height:var(--tap);display:grid;place-items:center;border-radius:50%;background:var(--white);color:var(--ink);transition:transform var(--dur)}
+.nimg .go{position:absolute;top:var(--sp-4);right:var(--sp-4);width:var(--tap);height:var(--tap);display:grid;place-items:center;border-radius:50%;background:var(--white);color:var(--ink);transition:transform var(--dur) var(--ease-out)}
 .tile.sm h3{font-size:var(--fs-h3)}
 .banner{position:relative;display:flex;justify-content:space-between;align-items:center;gap:var(--sp-5);margin-top:var(--gap);padding:var(--sp-5) var(--sp-6);border-radius:var(--r-lg);background:var(--green);color:var(--white);transition:transform var(--dur) var(--ease-out)}
 .banner h3{font-size:var(--fs-h3);letter-spacing:var(--ls-snug);font-weight:var(--fw-semibold)}
@@ -675,6 +675,15 @@ footer .f-link{background:none;border:0;padding:0;font:inherit;font-size:var(--f
 @media (prefers-reduced-motion:no-preference){
   @view-transition{navigation:auto}
   .cat-hero{view-transition-name:hero}
-  ::view-transition-group(hero){overflow:clip;border-radius:var(--r-xl);animation-duration:.55s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+  ::view-transition-group(hero){overflow:clip;border-radius:var(--r-xl);animation-duration:.55s;animation-timing-function:var(--ease-out)}
   ::view-transition-old(hero),::view-transition-new(hero){height:100%;object-fit:cover}
+}
+
+/* FAQ answers and the compare dialog ease open instead of snapping (older browsers just open) */
+@media (prefers-reduced-motion:no-preference){
+  .faq-i{interpolate-size:allow-keywords}
+  .faq-i::details-content{block-size:0;overflow:clip;transition:block-size var(--dur-mid) var(--ease-out),content-visibility var(--dur-mid) allow-discrete}
+  .faq-i[open]::details-content{block-size:auto}
+  .cmp-dlg[open]{transition:opacity var(--dur-mid) var(--ease-out),transform var(--dur-mid) var(--ease-out)}
+  @starting-style{.cmp-dlg[open]{opacity:0;transform:translateY(var(--sp-4))}}
 }
