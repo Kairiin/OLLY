@@ -143,7 +143,7 @@ main>.head+:has(.art-body){margin-top:var(--sp-7)}
 .iso{display:flex;align-items:center;gap:var(--sp-5);flex-wrap:wrap}
 .iso img{height:4.5rem;width:auto;background:var(--ink);padding:var(--sp-3);border-radius:var(--r-md)}
 .eu{display:flex;gap:var(--sp-6);align-items:center;flex-wrap:wrap}
-.eu img{height:4rem;width:auto;border-radius:var(--r-md)}
+.eu img{height:4rem;width:auto;border-radius:0} /* the EU emblem may not be altered: square corners */
 @media(max-width:980px){
   .stat3,.two{grid-template-columns:minmax(0,1fr)}
 }
