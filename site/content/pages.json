@@ -298,7 +298,7 @@
  "ettevottest": {
   "type": "about",
   "title": "Ettevõttest",
-  "desc": "Olly Terasprofiilid AS on Eesti teraskatuste ja ehitusprofiilide tootja alates 2001. aastast. ISO 9001 sertifitseeritud kvaliteet, oma tehas ja otsetootmine Eestis.",
+  "desc": "Olly Terasprofiilid AS on Eesti teraskatuste ja ehitusprofiilide tootja alates 2001. aastast. ISO 9001 sertifitseeritud juhtimissüsteem, oma tehas ja otsetootmine Eestis.",
   "h1": "Ettevõttest",
   "blocks": [
    {
@@ -3764,7 +3764,7 @@
    {
     "kicker": "Kompromissitu tooraine",
     "title": "Sileplekk",
-    "text": "Lai valik ISO 9001 standarditele vastavat sileplekki 25 m² rullides ja tahvlites. Kasutame vaid juhtivate metallurgiatehaste toorainet, mille iga samm on dokumenteeritud. Vajadusel lõikame lehed mõõtu.",
+    "text": "Lai valik sileplekki 25 m² rullides ja tahvlites. Kasutame vaid juhtivate metallurgiatehaste toorainet, mille iga samm on dokumenteeritud. Vajadusel lõikame lehed mõõtu.",
     "href": "/lisaplekid-ja-liistprofiilid/sileplekk",
     "image": "assets/img/sileplekk-ca586a.jpg",
     "alt": "Sileplekk"
@@ -3813,7 +3813,7 @@
    }
   ],
   "docs_title": "Sertifikaadid, garantii ja dokumendid",
-  "docs_lead": "Kvaliteetse lõpptulemuse tagab meie uus painutuskeskus Schröder PowerBend Multi. Toodame profiile igaks otstarbeks, kus kogu tooraine ja dokumenteeritud tootmisprotsess vastavad rangetele Euroopa Liidu ning ISO 9001 standarditele. Siit leiad meie sertifikaadid, garantiiinfo ja tootekataloogid.",
+  "docs_lead": "Kvaliteetse lõpptulemuse tagab meie uus painutuskeskus Schröder PowerBend Multi. Toodame profiile igaks otstarbeks, kus kogu tooraine ja tootmisprotsess on dokumenteeritud. Tooted vastavad Euroopa Liidu standarditele ning meie juhtimissüsteem on sertifitseeritud ISO 9001 järgi. Siit leiad meie sertifikaadid, garantiiinfo ja tootekataloogid.",
   "others": [
    {
     "title": "Katuse- ja seinaprofiilid",
